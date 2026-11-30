@@ -27,9 +27,12 @@
   <body data-page="reset" data-base="" class="loading">
     <a class="skip-link" href="#main-content">Lewati ke konten</a>
     <div id="app">
-      <main class="skeleton-shell">
-        <h1>PASARIN</h1>
-        <p>Menyiapkan pilihan lokal untuk Anda…</p>
+      <main id="main-content" class="page-loader">
+        <div class="page-loader__card" role="status">
+          <img class="page-loader__logo" src="assets/images/pasarin-loading-logo.webp" width="154" height="38" alt="PASARIN">
+          <p>Memuat halaman…</p>
+          <div class="page-loader__track" aria-hidden="true"></div>
+        </div>
       </main>
     </div>
     <noscript

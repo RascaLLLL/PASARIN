@@ -107,7 +107,8 @@
     const params = new URLSearchParams(location.search);
     const catalogResults = document.body?.dataset.page === "catalog" &&
       ["semua", "category", "q"].some((key) => params.has(key));
-    if (incomingTransition && (preference.matches || catalogResults)) {
+    const pageLoading = document.body?.classList.contains("loading");
+    if (incomingTransition && (preference.matches || catalogResults || pageLoading)) {
       // A deliberate skip rejects ready even though the navigation still succeeds.
       incomingTransition.ready.catch(() => {});
       incomingTransition.skipTransition();

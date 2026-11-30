@@ -1,4 +1,4 @@
-/* Demo repository. Replace this adapter with Laravel API calls during BE integration. */
+/* Browser-only storage used by the standalone frontend demo. */
 (function () {
   "use strict";
   const KEY = "pasarin.demo.v2";

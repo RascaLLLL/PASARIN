@@ -103,6 +103,7 @@
         window.PasarinMotion?.afterRender();
       } catch (error) {
         console.error(error);
+        document.body.classList.remove("loading");
         document.getElementById("app").innerHTML = UI.publicShell(
           UI.empty(
             "Halaman belum dapat ditampilkan",
@@ -124,9 +125,9 @@
         : "Sembunyikan kata sandi",
     );
   };
-  Actions.logout = () => {
+  Actions.logout = async () => {
     closeSessionOverlays();
-    Pasarin.logout();
+    await Pasarin.logout();
     document.getElementById("app").replaceChildren();
     location.replace(url("index.html"));
   };
@@ -138,7 +139,7 @@
   Actions["demo-guide"] = () =>
     UI.modal(
       "Panduan demo PASARIN",
-      `${notice("Demo interaktif di browser ini. Gunakan data dan dokumen contoh.")}<div class="demo-guide-list">${[
+      `${notice(Pasarin.backend ? "Akun contoh memakai database lokal. Gunakan data dan dokumen contoh." : "Demo interaktif di browser ini. Gunakan data dan dokumen contoh.")}<div class="demo-guide-list">${[
         [
           "Pembeli",
           "pembeli@pasarin.id",
@@ -161,11 +162,11 @@
         )
         .join(
           "",
-        )}</div><p class="mt-3">Kata sandi semua akun contoh: <strong>Demo12345</strong></p><p class="form-text">Google/Facebook, email pemulihan, chat, dan statistik menggunakan simulasi. WhatsApp membuka tautan kontak toko.</p>`,
-      `<button class="btn btn-outline-danger" data-action="reset-demo">Reset data demo</button><a class="btn btn-primary" href="${url("masuk.html")}">Pilih akun</a>`,
+        )}</div><p class="mt-3">Kata sandi semua akun contoh: <strong>Demo12345</strong></p><p class="form-text">${Pasarin.backend ? "Tautan pemulihan dicatat di log Laravel pada konfigurasi lokal. Chat memberi balasan otomatis." : "Google/Facebook, email pemulihan, chat, dan statistik menggunakan simulasi."} WhatsApp membuka tautan kontak toko.</p>`,
+      `${Pasarin.backend ? "" : '<button class="btn btn-outline-danger" data-action="reset-demo">Reset data demo</button>'}<a class="btn btn-primary" href="${url("masuk.html")}">Pilih akun</a>`,
     );
   Actions["reset-demo"] = () =>
-    UI.confirm(
+    !Pasarin.backend && UI.confirm(
       "Reset data demo?",
       "Semua perubahan, akun baru, unggahan, dan percakapan pada browser ini akan diganti dengan data contoh awal.",
       async () => {
@@ -176,7 +177,7 @@
     );
   function chatContent() {
     const messages = Pasarin.chatMessages(activeChat);
-    return `<div class="d-flex justify-content-between align-items-center mb-3"><strong>${activeChat === "help" ? "Bantuan PASARIN" : e(Pasarin.snapshot().stores.find((s) => s.id === activeChat)?.name || "Pesan toko")}</strong>${UI.badge("Simulasi chat", "blue")}</div><div class="chat-messages" id="chat-messages">${!messages.length ? `<div class="chat-message">Halo! Ada yang bisa kami bantu? Tanyakan tentang membuka toko, produk, ulasan, atau verifikasi.</div>` : messages.map((m) => `<div class="chat-message ${m.from === "user" ? "mine" : ""}">${e(m.text)}<small>${m.from === "user" ? "Anda" : "Asisten demo"} · ${new Date(m.createdAt).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" })}</small></div>`).join("")}</div><form class="chat-composer" data-form="chat" novalidate><label class="visually-hidden" for="chat-input">Pesan</label><input class="form-control" id="chat-input" name="message" placeholder="Tulis pesan Anda…" required maxlength="1000" autocomplete="off"><button class="btn btn-primary" type="submit">Kirim</button></form><p class="form-text mt-2 mb-0">Percakapan ini menggunakan balasan contoh dan tersimpan pada browser Anda.</p>`;
+    return `<div class="d-flex justify-content-between align-items-center mb-3"><strong>${activeChat === "help" ? "Bantuan PASARIN" : e(Pasarin.snapshot().stores.find((s) => s.id === activeChat)?.name || "Pesan toko")}</strong>${UI.badge(Pasarin.backend ? "Balasan otomatis" : "Simulasi chat", "blue")}</div><div class="chat-messages" id="chat-messages">${!messages.length ? `<div class="chat-message">Halo! Ada yang bisa kami bantu? Tanyakan tentang membuka toko, produk, ulasan, atau verifikasi.</div>` : messages.map((m) => `<div class="chat-message ${m.from === "user" ? "mine" : ""}">${e(m.text)}<small>${m.from === "user" ? "Anda" : Pasarin.backend ? "Asisten PASARIN" : "Asisten demo"} · ${new Date(m.createdAt).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" })}</small></div>`).join("")}</div><form class="chat-composer" data-form="chat" novalidate><label class="visually-hidden" for="chat-input">Pesan</label><input class="form-control" id="chat-input" name="message" placeholder="Tulis pesan Anda…" required maxlength="1000" autocomplete="off"><button class="btn btn-primary" type="submit">Kirim</button></form><p class="form-text mt-2 mb-0">${Pasarin.backend ? "Percakapan ini menggunakan balasan otomatis." : "Percakapan ini menggunakan balasan contoh dan tersimpan pada browser Anda."}</p>`;
   }
   Actions["open-chat"] = (el) => {
     activeChat = el.dataset.store || "help";
@@ -196,11 +197,14 @@
   Forms.chat = async (fd, form) => {
     const message = fd.get("message").trim();
     if (!message) return;
-    Pasarin.addChat(activeChat, message);
+    const sentThread = activeChat;
+    await Pasarin.addChat(sentThread, message);
+    if (activeChat !== sentThread || !document.getElementById("app-modal")?.classList.contains("show")) return;
     document.getElementById("app-modal-body").innerHTML = chatContent();
     scrollChat();
     document.getElementById("chat-input")?.focus();
     clearTimeout(chatReplyTimer);
+    if (Pasarin.backend) return;
     const thread = activeChat;
     chatReplyTimer = setTimeout(() => {
       const lower = message.toLowerCase();
@@ -320,9 +324,18 @@
       }
     }
   });
-  window.addEventListener("storage", (event) => {
+  async function refreshState() {
+    try {
+      await Pasarin.refresh();
+      return true;
+    } catch (error) {
+      UI.toast(error.message || "Data belum dapat dimuat ulang.", "danger");
+      return false;
+    }
+  }
+  window.addEventListener("storage", async (event) => {
     if (event.key === null || event.key?.startsWith("pasarin.")) {
-      Pasarin.refresh();
+      if (!(await refreshState())) return;
       const authChanged =
         event.key === "pasarin.session.v2" ||
         event.key === null ||
@@ -334,9 +347,9 @@
         App.render();
     }
   });
-  window.addEventListener("pageshow", (event) => {
+  window.addEventListener("pageshow", async (event) => {
     if (!event.persisted) return;
-    Pasarin.refresh();
+    if (!(await refreshState())) return;
     if (identityOf(Pasarin.current()) !== renderedIdentity)
       closeSessionOverlays();
     App.render();
@@ -354,8 +367,9 @@
         );
     })
     .catch((error) => {
+      document.body.classList.remove("loading");
       document.getElementById("app").innerHTML =
-        `<main class="skeleton-shell"><h1>PASARIN belum dapat dibuka</h1><p>${e(error.message)}</p></main>`;
+        `<main id="main-content" class="page-error"><h1>PASARIN belum dapat dibuka</h1><p>${e(error.message)}</p><a class="btn btn-primary" href="">Muat ulang</a></main>`;
       console.error(error);
     });
 })();

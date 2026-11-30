@@ -1,8 +1,26 @@
-# PASARIN Frontend
+# PASARIN
 
-Demo frontend PASARIN menggunakan HTML, CSS, JavaScript, dan Bootstrap 5.3.8. File halaman berdiri sendiri; tidak memerlukan bundler, framework JavaScript, PHP, atau database.
+PASARIN memakai Laravel 12 dengan PHP 8.2 dan MySQL. Tampilan memakai aset HTML, CSS, JavaScript, dan Bootstrap lokal yang juga tersedia dalam mode demo frontend.
 
-## Menjalankan
+## Menjalankan Laravel
+
+Untuk workspace Windows lokal yang sudah disiapkan, jalankan dari folder PASARIN:
+
+```powershell
+.\tools\start-laravel.ps1
+```
+
+Buka **http://127.0.0.1:8000/**. Skrip menyalakan MySQL lokal PASARIN pada port 3307 bila konfigurasi `.pasarin-runtime/mysql.ini` tersedia. Aplikasi memakai `backend/.env` untuk koneksi database. Skrip juga menautkan folder aset publik agar CSS, JavaScript, dan media statis dapat dilayani langsung.
+
+Untuk checkout baru, sediakan database kosong dan akun MySQL yang punya akses ke database tersebut. Dari folder `backend`, jalankan `composer install`, siapkan `.env` dari `.env.example`, isi koneksi database, lalu jalankan `php artisan key:generate` dan `php artisan migrate`. Jalankan `php artisan serve` untuk pengembangan. Untuk web server, arahkan document root ke `backend/public`.
+
+Seeder demo dapat dijalankan dengan `php artisan db:seed` saat `APP_ENV=local` dan `PASARIN_DEMO_ACCOUNTS=true`. Untuk membuat admin dengan kata sandi sendiri, gunakan `php artisan pasarin:admin alamat-email`. Pengiriman tautan pemulihan memakai konfigurasi mail Laravel. `MAIL_MAILER=log` menulis email pengembangan ke log lokal. Login melalui Google/Facebook memerlukan konfigurasi provider tersendiri.
+
+`backend/database/migrations` mendefinisikan relasi akun ke banyak toko, gambar produk terurut, verifikasi pemilik, ulasan produk/toko, laporan, dan audit. `backend/app/Http/Controllers` menangani sesi dan perubahan data. `backend/resources/views/pasarin.blade.php` memuat UI yang sudah ada melalui `assets/js/data/client.js`. Dokumen verifikasi ditayangkan lewat route yang memeriksa hak akses pemilik atau admin.
+
+Jalankan `php vendor/phpunit/phpunit/phpunit` dari `backend` untuk audit backend. Suite memakai SQLite dalam memori secara default dan mendukung kredensial MySQL pengujian melalui variabel environment. Pakai database pengujian khusus untuk suite tersebut.
+
+## Menjalankan demo frontend statis
 
 Dari folder proyek:
 
@@ -25,9 +43,9 @@ Bootstrap, font Inter/Arimo, dan aset gambar tersedia lokal. Tidak ada URL aset 
 
 Pemilik demo mempunyai **Dikala Senja Cafe** dan **Dikala Senja Roastery**. Berpindah toko melalui pemilih toko di sidebar. Akun lain juga dapat didaftarkan dari halaman Daftar.
 
-Pilih **Panduan demo** pada footer untuk melihat akun contoh atau mereset data. Reset mengganti perubahan browser dengan data awal setelah konfirmasi.
+Pilih **Panduan demo** pada footer untuk melihat akun contoh. Di mode statis, panduan juga menyediakan reset data browser setelah konfirmasi.
 
-## Perilaku yang sudah tersedia
+## Perilaku dalam demo statis
 
 - Katalog, pencarian nama produk/toko, filter kategori, hasil kosong, detail produk, galeri, profil toko, dan tautan WhatsApp dengan pesan produk.
 - Beranda dengan pintasan kategori, panduan belanja, karusel produk, dan karusel ulasan dari produk atau toko yang sedang tayang. Kedua karusel mendukung geser horizontal dengan trackpad, swipe layar sentuh, drag mouse, dan tombol panah. Fokus pada karusel juga bisa memakai tombol panah, Home, dan End.
@@ -46,7 +64,7 @@ Semua integrasi eksternal selain tautan WhatsApp masih berupa simulasi. Statisti
 
 ## Batas frontend
 
-Autentikasi dan pembatasan akses pada versi ini merupakan logika demo di browser, bukan keamanan backend. Akun, hash kata sandi demo, dokumen contoh, dan unggahan disimpan pada browser. **Gunakan data dan dokumen contoh.** Backend Laravel nantinya harus menangani autentikasi, otorisasi, penyimpanan dokumen privat, upload, moderasi, dan integrasi penyedia akun/email.
+Autentikasi dan pembatasan akses pada versi ini merupakan logika demo di browser, bukan keamanan backend. Akun, hash kata sandi demo, dokumen contoh, dan unggahan disimpan pada browser. **Gunakan data dan dokumen contoh.** Gunakan mode Laravel untuk autentikasi, otorisasi, penyimpanan dokumen privat, unggahan, dan moderasi melalui server.
 
 ## Struktur
 
@@ -70,7 +88,7 @@ output/                                 Diagram, riwayat QA, serta hasil tes ter
 tmp/figma/                              Referensi desain untuk pengembangan
 ```
 
-Fungsi pada `assets/js/data/store.js` menjadi titik penggantian ke API Laravel. Saat migrasi ke Blade, markup halaman dan komponen bisa dipindahkan ke layout/partial. URL publik, UMKM, dan admin mengikuti lokasi halaman HTML.
+`assets/js/data/store.js` menjalankan mode demo di browser, dan `assets/js/data/client.js` menghubungkan tampilan yang sama ke Laravel. Daftar URL halaman Laravel ada di `backend/config/pages.php`.
 
 ## Acuan desain dan pemeriksaan
 

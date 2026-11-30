@@ -474,14 +474,14 @@
   );
   Forms["admin-store"] = async (fd, form) => {
     const s = Pasarin.snapshot().stores.find((s) => s.id === form.dataset.id);
-    Pasarin.adminSaveStore(await OwnerUI.storeValues(fd, s), s.id);
+    await Pasarin.adminSaveStore(await OwnerUI.storeValues(fd, s), s.id);
     location.href = url("admin/toko-detail.html?id=" + s.id + "&saved=1");
   };
   Forms["admin-product"] = async (fd, form) => {
     const d = Pasarin.snapshot(),
       p = d.products.find((p) => p.id === form.dataset.id),
       s = d.stores.find((s) => s.id === p.storeId);
-    Pasarin.saveProduct(await OwnerUI.productValues(fd, p, s), p.id, true);
+    await Pasarin.saveProduct(await OwnerUI.productValues(fd, p, s), p.id, true);
     location.href = url("admin/produk-detail.html?id=" + p.id + "&saved=1");
   };
   Actions["category-form"] = (el) => {
@@ -490,8 +490,8 @@
       c ? "Edit kategori" : "Tambah kategori",
       `${field("Nama kategori", "name", c?.name || "", { required: true, attrs: 'minlength="2" maxlength="60"' })}${field("Deskripsi", "description", c?.description || "", { area: true, attrs: 'maxlength="300"' })}`,
       "Simpan kategori",
-      (fd) => {
-        Pasarin.saveCategory(fd.get("name"), fd.get("description"), c?.id);
+      async (fd) => {
+        await Pasarin.saveCategory(fd.get("name"), fd.get("description"), c?.id);
         App.render();
         UI.toast("Kategori berhasil disimpan.");
       },
@@ -504,8 +504,8 @@
       "Kategori " +
         c.name +
         " akan dihapus. Kategori yang masih digunakan toko atau produk tidak dapat dihapus.",
-      () => {
-        Pasarin.deleteCategory(c.id);
+      async () => {
+        await Pasarin.deleteCategory(c.id);
         App.render();
         UI.toast("Kategori berhasil dihapus.");
       },
@@ -519,8 +519,8 @@
       approved
         ? "Persetujuan berlaku untuk seluruh toko milik akun ini."
         : "Jelaskan informasi atau dokumen yang perlu diperbaiki pemilik.",
-      (fd) => {
-        Pasarin.verifyOwner(
+      async (fd) => {
+        await Pasarin.verifyOwner(
           el.dataset.id,
           el.dataset.status,
           fd.get("reason") || "Identitas pemilik telah diperiksa.",
@@ -546,8 +546,8 @@
       hidden
         ? "Konten tidak akan ditampilkan pada area publik. Keputusan dapat ditinjau kembali."
         : "Konten akan mengikuti status aktif, toko, dan akun pemiliknya.",
-      (fd) => {
-        Pasarin.moderate(el.dataset.id, el.dataset.decision, fd.get("reason"));
+      async (fd) => {
+        await Pasarin.moderate(el.dataset.id, el.dataset.decision, fd.get("reason"));
         App.render();
         UI.toast("Keputusan moderasi berhasil disimpan.");
       },
@@ -567,8 +567,8 @@
       type === "store"
         ? "Status operasional toko berlaku untuk seluruh produk di toko ini."
         : "Visibilitas produk tetap mengikuti status aktif/draf, toko, dan akun pemilik.",
-      (fd) => {
-        Pasarin.adminToggle(type, el.dataset.id, enable, fd.get("reason"));
+      async (fd) => {
+        await Pasarin.adminToggle(type, el.dataset.id, enable, fd.get("reason"));
         App.render();
         UI.toast("Status berhasil diperbarui.");
       },
@@ -586,8 +586,8 @@
       blocked
         ? "Seluruh toko dan produk milik akun ini akan disembunyikan. Pemilik hanya dapat mengakses informasi pembatasan dan bantuan."
         : "Akun dapat kembali mengelola toko. Visibilitas tetap mengikuti pengaturan masing-masing toko dan produk.",
-      (fd) => {
-        Pasarin.blockOwner(el.dataset.id, blocked, fd.get("reason"));
+      async (fd) => {
+        await Pasarin.blockOwner(el.dataset.id, blocked, fd.get("reason"));
         App.render();
         UI.toast(blocked ? "Akun pemilik diblokir." : "Blokir akun dibuka.");
       },

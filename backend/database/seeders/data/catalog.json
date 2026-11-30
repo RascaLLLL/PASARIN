@@ -1,0 +1,1277 @@
+{
+  "users": [
+    {
+      "blocked": false,
+      "createdAt": "2026-11-08T02:12:00.000Z",
+      "id": "u-buyer",
+      "name": "Raka Pratama",
+      "username": "raka",
+      "email": "pembeli@pasarin.id",
+      "role": "buyer",
+      "verification": "none"
+    },
+    {
+      "blocked": false,
+      "createdAt": "2026-11-08T02:12:00.000Z",
+      "id": "u-sari",
+      "name": "Sari Wulandari",
+      "username": "sari",
+      "email": "umkm@pasarin.id",
+      "role": "owner",
+      "verification": "verified",
+      "ktp": {
+        "name": "KTP-contoh.pdf",
+        "demo": true
+      },
+      "nib": {
+        "name": "NIB-contoh.pdf",
+        "demo": true
+      }
+    },
+    {
+      "blocked": false,
+      "createdAt": "2026-11-08T02:12:00.000Z",
+      "id": "u-admin",
+      "name": "Aditya Prakoso",
+      "username": "admin",
+      "email": "admin@pasarin.id",
+      "role": "admin",
+      "verification": "none"
+    },
+    {
+      "blocked": false,
+      "createdAt": "2026-11-08T02:12:00.000Z",
+      "id": "u-laras",
+      "name": "Laras Puspita",
+      "username": "laras",
+      "email": "laras@pasarin.id",
+      "role": "owner",
+      "verification": "pending",
+      "ktp": {
+        "name": "KTP-Laras-contoh.pdf",
+        "demo": true
+      }
+    },
+    {
+      "blocked": false,
+      "createdAt": "2026-11-08T02:12:00.000Z",
+      "id": "u-anyam",
+      "name": "Rizky Hidayat",
+      "username": "rizky",
+      "email": "rizky@pasarin.id",
+      "role": "owner",
+      "verification": "pending",
+      "ktp": {
+        "name": "KTP-Rizky-contoh.pdf",
+        "demo": true
+      }
+    },
+    {
+      "blocked": false,
+      "createdAt": "2026-11-08T02:12:00.000Z",
+      "id": "u-rona",
+      "name": "Dewi Anggraini",
+      "username": "dewi",
+      "email": "dewi@pasarin.id",
+      "role": "owner",
+      "verification": "pending",
+      "ktp": {
+        "name": "KTP-Dewi-contoh.pdf",
+        "demo": true
+      }
+    },
+    {
+      "blocked": false,
+      "createdAt": "2026-11-08T02:12:00.000Z",
+      "id": "u-aren",
+      "name": "Bagas Saputra",
+      "username": "bagas",
+      "email": "bagas@pasarin.id",
+      "role": "owner",
+      "verification": "verified",
+      "ktp": {
+        "name": "KTP-Bagas-contoh.pdf",
+        "demo": true
+      }
+    },
+    {
+      "blocked": false,
+      "createdAt": "2026-11-08T02:12:00.000Z",
+      "id": "u-mode",
+      "name": "Nadia Putri",
+      "username": "nadia",
+      "email": "nadia@pasarin.id",
+      "role": "owner",
+      "verification": "verified",
+      "ktp": {
+        "name": "KTP-Nadia-contoh.pdf",
+        "demo": true
+      }
+    },
+    {
+      "blocked": false,
+      "createdAt": "2026-11-08T02:12:00.000Z",
+      "id": "u-snack",
+      "name": "Fajar Ramadhan",
+      "username": "fajar",
+      "email": "fajar@pasarin.id",
+      "role": "owner",
+      "verification": "verified",
+      "ktp": {
+        "name": "KTP-Fajar-contoh.pdf",
+        "demo": true
+      }
+    },
+    {
+      "blocked": true,
+      "createdAt": "2026-11-08T02:12:00.000Z",
+      "id": "u-blocked",
+      "name": "Bima Contoh",
+      "username": "bima",
+      "email": "diblokir@pasarin.id",
+      "role": "owner",
+      "verification": "rejected",
+      "blockReason": "Akun contoh dibatasi karena informasi usaha perlu diperiksa.",
+      "verificationReason": "Mohon unggah kembali identitas yang terbaca.",
+      "ktp": {
+        "name": "KTP-contoh.pdf",
+        "demo": true
+      }
+    }
+  ],
+  "stores": [
+    {
+      "active": true,
+      "moderationHidden": false,
+      "phone": "6281234567890",
+      "address": "Jl. Sudirman No. 28, Jakarta Selatan, DKI Jakarta 55153",
+      "logo": "",
+      "banner": "assets/images/store-desktop-banner-dikala-senja-cafe.png",
+      "visits": 1284,
+      "createdAt": "2026-11-08T02:12:00.000Z",
+      "id": "s-cafe",
+      "ownerId": "u-sari",
+      "name": "Dikala Senja Cafe",
+      "categoryId": "c-food",
+      "city": "Jakarta Selatan",
+      "initials": "dsc.",
+      "description": "Dari pahit manisnya kopi, keharmonisan matcha, hingga kesegaran jus alami, kami menghadirkan karakter bahan alam dalam setiap tegukan harianmu."
+    },
+    {
+      "active": true,
+      "moderationHidden": false,
+      "phone": "6281234567890",
+      "address": "Jl. Senja No. 12, Jakarta Selatan",
+      "logo": "",
+      "banner": "",
+      "visits": 126,
+      "createdAt": "2026-11-08T02:12:00.000Z",
+      "id": "s-roastery",
+      "ownerId": "u-sari",
+      "name": "Dikala Senja Roastery",
+      "categoryId": "c-food",
+      "city": "Jakarta Selatan",
+      "initials": "dsr.",
+      "description": "Toko kedua Dikala Senja untuk pilihan kopi rumahan."
+    },
+    {
+      "active": true,
+      "moderationHidden": false,
+      "phone": "6281234567890",
+      "address": "Yogyakarta",
+      "logo": "",
+      "banner": "",
+      "visits": 120,
+      "createdAt": "2026-11-08T02:12:00.000Z",
+      "id": "s-laras",
+      "ownerId": "u-laras",
+      "name": "Laras Batik Studio",
+      "categoryId": "c-fashion",
+      "city": "Yogyakarta",
+      "initials": "LB",
+      "description": "Cerita Nusantara dalam setiap helai batik."
+    },
+    {
+      "active": true,
+      "moderationHidden": false,
+      "phone": "6281234567890",
+      "address": "Tasikmalaya",
+      "logo": "",
+      "banner": "",
+      "visits": 120,
+      "createdAt": "2026-11-08T02:12:00.000Z",
+      "id": "s-anyam",
+      "ownerId": "u-anyam",
+      "name": "Anyam Nusantara",
+      "categoryId": "c-craft",
+      "city": "Tasikmalaya",
+      "initials": "AN",
+      "description": "Kerajinan bambu dari tangan perajin lokal."
+    },
+    {
+      "active": true,
+      "moderationHidden": false,
+      "phone": "6281234567890",
+      "address": "Jakarta",
+      "logo": "",
+      "banner": "",
+      "visits": 120,
+      "createdAt": "2026-11-08T02:12:00.000Z",
+      "id": "s-rona",
+      "ownerId": "u-rona",
+      "name": "Ruang Rona",
+      "categoryId": "c-home",
+      "city": "Jakarta",
+      "initials": "RR",
+      "description": "Hal kecil yang merawat hari-harimu."
+    },
+    {
+      "active": true,
+      "moderationHidden": false,
+      "phone": "6281234567890",
+      "address": "Banten",
+      "logo": "",
+      "banner": "",
+      "visits": 120,
+      "createdAt": "2026-11-08T02:12:00.000Z",
+      "id": "s-aren",
+      "ownerId": "u-aren",
+      "name": "Aren Nusantara",
+      "categoryId": "c-food",
+      "city": "Banten",
+      "initials": "AR",
+      "description": "Manis alami dari kebun dan dapur lokal."
+    },
+    {
+      "active": true,
+      "moderationHidden": false,
+      "phone": "6281234567890",
+      "address": "Bandung",
+      "logo": "",
+      "banner": "",
+      "visits": 120,
+      "createdAt": "2026-11-08T02:12:00.000Z",
+      "id": "s-mode",
+      "ownerId": "u-mode",
+      "name": "Rona Lokal",
+      "categoryId": "c-fashion",
+      "city": "Bandung",
+      "initials": "RL",
+      "description": "Busana dan aksesori untuk langkah sehari-hari."
+    },
+    {
+      "active": true,
+      "moderationHidden": false,
+      "phone": "6281234567890",
+      "address": "Bandung",
+      "logo": "",
+      "banner": "",
+      "visits": 120,
+      "createdAt": "2026-11-08T02:12:00.000Z",
+      "id": "s-snack",
+      "ownerId": "u-snack",
+      "name": "Camilan Sahabat",
+      "categoryId": "c-food",
+      "city": "Bandung",
+      "initials": "CS",
+      "description": "Camilan renyah untuk menemani waktu bersama."
+    },
+    {
+      "active": true,
+      "moderationHidden": false,
+      "phone": "6281234567890",
+      "address": "Jakarta",
+      "logo": "",
+      "banner": "",
+      "visits": 120,
+      "createdAt": "2026-11-08T02:12:00.000Z",
+      "id": "s-blocked",
+      "ownerId": "u-blocked",
+      "name": "Toko Contoh Dibatasi",
+      "categoryId": "c-home",
+      "city": "Jakarta",
+      "initials": "TC",
+      "description": "Contoh toko dengan akun pemilik diblokir."
+    }
+  ],
+  "categories": [
+    {
+      "id": "c-home",
+      "name": "Rumah & gaya hidup",
+      "description": "Pilihan untuk keseharian dan rumah Anda."
+    },
+    {
+      "id": "c-food",
+      "name": "Makanan & minuman",
+      "description": "Rasa lokal dari tangan pelaku UMKM."
+    },
+    {
+      "id": "c-fashion",
+      "name": "Busana",
+      "description": "Pakaian dan aksesori buatan lokal."
+    },
+    {
+      "id": "c-craft",
+      "name": "Kerajinan & hadiah",
+      "description": "Karya tangan dan hadiah bermakna."
+    }
+  ],
+  "products": [
+    {
+      "id": "p-001",
+      "name": "Arabica Gayo",
+      "price": 65000,
+      "storeId": "s-cafe",
+      "categoryId": "c-food",
+      "type": "Biji kopi",
+      "city": "Jakarta",
+      "description": "Lahir dari tanah pegunungan tinggi Aceh Tengah, Arabica Gayo menghadirkan cita rasa klasik yang kaya, seimbang, dan berkarakter kuat. Ditanam secara organik di atas ketinggian 1.200–1.500 mdpl, setiap bijinya memetik nutrisi alami tanah vulkanis untuk menciptakan cangkir kopi yang intens namun tetap lembut di mulut.",
+      "images": [
+        "assets/images/product-desktop-foto-utama-arabica-gayo.png",
+        "assets/images/product-desktop-foto-galeri.png",
+        "assets/images/product-desktop-foto-galeri1.png",
+        "assets/images/product-desktop-foto-galeri2.png"
+      ],
+      "active": true,
+      "moderationHidden": false,
+      "createdAt": "2026-11-08T02:12:00.000Z"
+    },
+    {
+      "id": "p-002",
+      "name": "Coconut Sugar",
+      "price": 30000,
+      "storeId": "s-aren",
+      "categoryId": "c-food",
+      "type": "Gula kelapa",
+      "city": "Banten",
+      "description": "Coconut Sugar pilihan dari pelaku usaha lokal. Dibuat dengan perhatian pada bahan dan kualitas. Hubungi penjual untuk informasi ukuran, varian, dan ketersediaan produk.",
+      "images": [
+        "assets/images/catalog-desktop-foto-produk1.png"
+      ],
+      "active": true,
+      "moderationHidden": false,
+      "createdAt": "2026-11-08T02:12:00.000Z"
+    },
+    {
+      "id": "p-003",
+      "name": "Hand Cream",
+      "price": 45000,
+      "storeId": "s-rona",
+      "categoryId": "c-home",
+      "type": "Krim tangan",
+      "city": "Jakarta",
+      "description": "Hand Cream pilihan dari pelaku usaha lokal. Dibuat dengan perhatian pada bahan dan kualitas. Hubungi penjual untuk informasi ukuran, varian, dan ketersediaan produk.",
+      "images": [
+        "assets/images/catalog-desktop-foto-produk2.png"
+      ],
+      "active": true,
+      "moderationHidden": false,
+      "createdAt": "2026-11-08T02:12:00.000Z"
+    },
+    {
+      "id": "p-004",
+      "name": "Pure Matcha",
+      "price": 13000,
+      "storeId": "s-cafe",
+      "categoryId": "c-food",
+      "type": "Matcha",
+      "city": "Jakarta",
+      "description": "Pure Matcha pilihan dari pelaku usaha lokal. Dibuat dengan perhatian pada bahan dan kualitas. Hubungi penjual untuk informasi ukuran, varian, dan ketersediaan produk.",
+      "images": [
+        "assets/images/catalog-desktop-foto-produk3.png"
+      ],
+      "active": true,
+      "moderationHidden": false,
+      "createdAt": "2026-11-08T02:12:00.000Z"
+    },
+    {
+      "id": "p-005",
+      "name": "Kipas Anyaman Bambu",
+      "price": 25000,
+      "storeId": "s-anyam",
+      "categoryId": "c-craft",
+      "type": "Kipas bambu",
+      "city": "Tasikmalaya",
+      "description": "Kipas Anyaman Bambu pilihan dari pelaku usaha lokal. Dibuat dengan perhatian pada bahan dan kualitas. Hubungi penjual untuk informasi ukuran, varian, dan ketersediaan produk.",
+      "images": [
+        "assets/images/catalog-desktop-foto-produk4.png"
+      ],
+      "active": true,
+      "moderationHidden": false,
+      "createdAt": "2026-11-08T02:12:00.000Z"
+    },
+    {
+      "id": "p-006",
+      "name": "Kain Batik",
+      "price": 35000,
+      "storeId": "s-laras",
+      "categoryId": "c-fashion",
+      "type": "Kain batik",
+      "city": "Yogyakarta",
+      "description": "Kain Batik pilihan dari pelaku usaha lokal. Dibuat dengan perhatian pada bahan dan kualitas. Hubungi penjual untuk informasi ukuran, varian, dan ketersediaan produk.",
+      "images": [
+        "assets/images/catalog-desktop-foto-produk5.png"
+      ],
+      "active": true,
+      "moderationHidden": false,
+      "createdAt": "2026-11-08T02:12:00.000Z"
+    },
+    {
+      "id": "p-007",
+      "name": "Crispy Banana",
+      "price": 15000,
+      "storeId": "s-snack",
+      "categoryId": "c-food",
+      "type": "Keripik pisang",
+      "city": "Bandung",
+      "description": "Crispy Banana pilihan dari pelaku usaha lokal. Dibuat dengan perhatian pada bahan dan kualitas. Hubungi penjual untuk informasi ukuran, varian, dan ketersediaan produk.",
+      "images": [
+        "assets/images/catalog-desktop-foto-produk6.png"
+      ],
+      "active": true,
+      "moderationHidden": false,
+      "createdAt": "2026-11-08T02:12:00.000Z"
+    },
+    {
+      "id": "p-008",
+      "name": "Kopi Susu Sahabat",
+      "price": 15000,
+      "storeId": "s-cafe",
+      "categoryId": "c-food",
+      "type": "Kopi susu",
+      "city": "Jakarta",
+      "description": "Kopi Susu Sahabat pilihan dari pelaku usaha lokal. Dibuat dengan perhatian pada bahan dan kualitas. Hubungi penjual untuk informasi ukuran, varian, dan ketersediaan produk.",
+      "images": [
+        "assets/images/catalog-desktop-foto-produk7.png"
+      ],
+      "active": true,
+      "moderationHidden": false,
+      "createdAt": "2026-11-08T02:12:00.000Z"
+    },
+    {
+      "id": "p-009",
+      "name": "Popcorn Pop",
+      "price": 20000,
+      "storeId": "s-snack",
+      "categoryId": "c-food",
+      "type": "Popcorn",
+      "city": "Jakarta",
+      "description": "Popcorn Pop pilihan dari pelaku usaha lokal. Dibuat dengan perhatian pada bahan dan kualitas. Hubungi penjual untuk informasi ukuran, varian, dan ketersediaan produk.",
+      "images": [
+        "assets/images/catalog-desktop-foto-produk8.png"
+      ],
+      "active": true,
+      "moderationHidden": false,
+      "createdAt": "2026-11-08T02:12:00.000Z"
+    },
+    {
+      "id": "p-010",
+      "name": "Singkong Crispy",
+      "price": 15000,
+      "storeId": "s-snack",
+      "categoryId": "c-food",
+      "type": "Keripik singkong",
+      "city": "Bogor",
+      "description": "Singkong Crispy pilihan dari pelaku usaha lokal. Dibuat dengan perhatian pada bahan dan kualitas. Hubungi penjual untuk informasi ukuran, varian, dan ketersediaan produk.",
+      "images": [
+        "assets/images/catalog-desktop-foto-produk9.png"
+      ],
+      "active": true,
+      "moderationHidden": false,
+      "createdAt": "2026-11-08T02:12:00.000Z"
+    },
+    {
+      "id": "p-011",
+      "name": "Kemeja Pria",
+      "price": 105000,
+      "storeId": "s-mode",
+      "categoryId": "c-fashion",
+      "type": "Kemeja pria",
+      "city": "Jakarta",
+      "description": "Kemeja Pria pilihan dari pelaku usaha lokal. Dibuat dengan perhatian pada bahan dan kualitas. Hubungi penjual untuk informasi ukuran, varian, dan ketersediaan produk.",
+      "images": [
+        "assets/images/catalog-desktop-foto-produk10.png"
+      ],
+      "active": true,
+      "moderationHidden": false,
+      "createdAt": "2026-11-08T02:12:00.000Z"
+    },
+    {
+      "id": "p-012",
+      "name": "Kemeja Linen",
+      "price": 150000,
+      "storeId": "s-mode",
+      "categoryId": "c-fashion",
+      "type": "Kemeja linen",
+      "city": "Jakarta",
+      "description": "Kemeja Linen pilihan dari pelaku usaha lokal. Dibuat dengan perhatian pada bahan dan kualitas. Hubungi penjual untuk informasi ukuran, varian, dan ketersediaan produk.",
+      "images": [
+        "assets/images/catalog-desktop-foto-produk11.png"
+      ],
+      "active": true,
+      "moderationHidden": false,
+      "createdAt": "2026-11-08T02:12:00.000Z"
+    },
+    {
+      "id": "p-013",
+      "name": "Jam Tangan Glardo",
+      "price": 235000,
+      "storeId": "s-mode",
+      "categoryId": "c-fashion",
+      "type": "Jam tangan",
+      "city": "Tangerang",
+      "description": "Jam Tangan Glardo pilihan dari pelaku usaha lokal. Dibuat dengan perhatian pada bahan dan kualitas. Hubungi penjual untuk informasi ukuran, varian, dan ketersediaan produk.",
+      "images": [
+        "assets/images/catalog-desktop-foto-produk12.png"
+      ],
+      "active": true,
+      "moderationHidden": false,
+      "createdAt": "2026-11-08T02:12:00.000Z"
+    },
+    {
+      "id": "p-014",
+      "name": "Cardigan",
+      "price": 125000,
+      "storeId": "s-mode",
+      "categoryId": "c-fashion",
+      "type": "Kardigan wanita",
+      "city": "Bandung",
+      "description": "Cardigan pilihan dari pelaku usaha lokal. Dibuat dengan perhatian pada bahan dan kualitas. Hubungi penjual untuk informasi ukuran, varian, dan ketersediaan produk.",
+      "images": [
+        "assets/images/catalog-desktop-foto-produk13.png"
+      ],
+      "active": true,
+      "moderationHidden": false,
+      "createdAt": "2026-11-08T02:12:00.000Z"
+    },
+    {
+      "id": "p-015",
+      "name": "Cloudy Bag",
+      "price": 199000,
+      "storeId": "s-mode",
+      "categoryId": "c-fashion",
+      "type": "Tas wanita",
+      "city": "Jakarta",
+      "description": "Cloudy Bag pilihan dari pelaku usaha lokal. Dibuat dengan perhatian pada bahan dan kualitas. Hubungi penjual untuk informasi ukuran, varian, dan ketersediaan produk.",
+      "images": [
+        "assets/images/catalog-desktop-foto-produk14.png"
+      ],
+      "active": true,
+      "moderationHidden": false,
+      "createdAt": "2026-11-08T02:12:00.000Z"
+    },
+    {
+      "id": "p-016",
+      "name": "Orange Juice",
+      "price": 15000,
+      "storeId": "s-cafe",
+      "categoryId": "c-food",
+      "type": "Jus jeruk botol",
+      "city": "Jakarta",
+      "description": "Orange Juice pilihan dari pelaku usaha lokal. Dibuat dengan perhatian pada bahan dan kualitas. Hubungi penjual untuk informasi ukuran, varian, dan ketersediaan produk.",
+      "images": [
+        "assets/images/catalog-desktop-foto-produk15.png"
+      ],
+      "active": true,
+      "moderationHidden": false,
+      "createdAt": "2026-11-08T02:12:00.000Z"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "r-seed-0",
+      "userId": "u-review-0",
+      "author": "Nadia Putri",
+      "targetType": "store",
+      "targetId": "s-cafe",
+      "rating": 4,
+      "comment": "Produknya sesuai deskripsi, penjual ramah dan responsif.",
+      "createdAt": "2026-11-08T03:00:00.000Z",
+      "hidden": false
+    },
+    {
+      "id": "r-seed-1",
+      "userId": "u-review-1",
+      "author": "Andi Saputra",
+      "targetType": "store",
+      "targetId": "s-cafe",
+      "rating": 4,
+      "comment": "Pilihan lokal yang berkualitas. Akan pesan lagi.",
+      "createdAt": "2026-11-07T03:00:00.000Z",
+      "hidden": false
+    },
+    {
+      "id": "r-seed-2",
+      "userId": "u-review-2",
+      "author": "Dina Maharani",
+      "targetType": "store",
+      "targetId": "s-cafe",
+      "rating": 4,
+      "comment": "Suka dengan kualitas dan perhatian pada kemasannya.",
+      "createdAt": "2026-11-06T03:00:00.000Z",
+      "hidden": false
+    },
+    {
+      "id": "r-seed-3",
+      "userId": "u-review-3",
+      "author": "Rizky Pratama",
+      "targetType": "store",
+      "targetId": "s-cafe",
+      "rating": 4,
+      "comment": "Produknya sesuai deskripsi, penjual ramah dan responsif.",
+      "createdAt": "2026-11-05T03:00:00.000Z",
+      "hidden": false
+    },
+    {
+      "id": "r-seed-4",
+      "userId": "u-review-4",
+      "author": "Ayu Lestari",
+      "targetType": "store",
+      "targetId": "s-cafe",
+      "rating": 4,
+      "comment": "Pilihan lokal yang berkualitas. Akan pesan lagi.",
+      "createdAt": "2026-11-04T03:00:00.000Z",
+      "hidden": false
+    },
+    {
+      "id": "r-seed-5",
+      "userId": "u-review-5",
+      "author": "Fajar Nugraha",
+      "targetType": "store",
+      "targetId": "s-cafe",
+      "rating": 5,
+      "comment": "Suka dengan kualitas dan perhatian pada kemasannya.",
+      "createdAt": "2026-11-03T03:00:00.000Z",
+      "hidden": false
+    },
+    {
+      "id": "r-seed-6",
+      "userId": "u-review-6",
+      "author": "Nadia Putri",
+      "targetType": "store",
+      "targetId": "s-cafe",
+      "rating": 5,
+      "comment": "Produknya sesuai deskripsi, penjual ramah dan responsif.",
+      "createdAt": "2026-11-02T03:00:00.000Z",
+      "hidden": false
+    },
+    {
+      "id": "r-seed-7",
+      "userId": "u-review-7",
+      "author": "Andi Saputra",
+      "targetType": "store",
+      "targetId": "s-cafe",
+      "rating": 5,
+      "comment": "Pilihan lokal yang berkualitas. Akan pesan lagi.",
+      "createdAt": "2026-11-08T03:00:00.000Z",
+      "hidden": false
+    },
+    {
+      "id": "r-seed-8",
+      "userId": "u-review-8",
+      "author": "Dina Maharani",
+      "targetType": "store",
+      "targetId": "s-cafe",
+      "rating": 5,
+      "comment": "Suka dengan kualitas dan perhatian pada kemasannya.",
+      "createdAt": "2026-11-07T03:00:00.000Z",
+      "hidden": false
+    },
+    {
+      "id": "r-seed-9",
+      "userId": "u-review-9",
+      "author": "Rizky Pratama",
+      "targetType": "store",
+      "targetId": "s-cafe",
+      "rating": 5,
+      "comment": "Produknya sesuai deskripsi, penjual ramah dan responsif.",
+      "createdAt": "2026-11-06T03:00:00.000Z",
+      "hidden": false
+    },
+    {
+      "id": "r-seed-10",
+      "userId": "u-review-10",
+      "author": "Ayu Lestari",
+      "targetType": "store",
+      "targetId": "s-cafe",
+      "rating": 5,
+      "comment": "Pilihan lokal yang berkualitas. Akan pesan lagi.",
+      "createdAt": "2026-11-05T03:00:00.000Z",
+      "hidden": false
+    },
+    {
+      "id": "r-seed-11",
+      "userId": "u-review-11",
+      "author": "Fajar Nugraha",
+      "targetType": "store",
+      "targetId": "s-cafe",
+      "rating": 5,
+      "comment": "Suka dengan kualitas dan perhatian pada kemasannya.",
+      "createdAt": "2026-11-04T03:00:00.000Z",
+      "hidden": false
+    },
+    {
+      "id": "r-seed-12",
+      "userId": "u-review-12",
+      "author": "Nadia Putri",
+      "targetType": "store",
+      "targetId": "s-cafe",
+      "rating": 5,
+      "comment": "Produknya sesuai deskripsi, penjual ramah dan responsif.",
+      "createdAt": "2026-11-03T03:00:00.000Z",
+      "hidden": false
+    },
+    {
+      "id": "r-seed-13",
+      "userId": "u-review-13",
+      "author": "Andi Saputra",
+      "targetType": "store",
+      "targetId": "s-cafe",
+      "rating": 5,
+      "comment": "Pilihan lokal yang berkualitas. Akan pesan lagi.",
+      "createdAt": "2026-11-02T03:00:00.000Z",
+      "hidden": false
+    },
+    {
+      "id": "r-seed-14",
+      "userId": "u-review-14",
+      "author": "Dina Maharani",
+      "targetType": "store",
+      "targetId": "s-cafe",
+      "rating": 5,
+      "comment": "Suka dengan kualitas dan perhatian pada kemasannya.",
+      "createdAt": "2026-11-08T03:00:00.000Z",
+      "hidden": false
+    },
+    {
+      "id": "r-seed-15",
+      "userId": "u-review-15",
+      "author": "Rizky Pratama",
+      "targetType": "store",
+      "targetId": "s-cafe",
+      "rating": 5,
+      "comment": "Produknya sesuai deskripsi, penjual ramah dan responsif.",
+      "createdAt": "2026-11-07T03:00:00.000Z",
+      "hidden": false
+    },
+    {
+      "id": "r-seed-16",
+      "userId": "u-review-16",
+      "author": "Ayu Lestari",
+      "targetType": "store",
+      "targetId": "s-cafe",
+      "rating": 5,
+      "comment": "Pilihan lokal yang berkualitas. Akan pesan lagi.",
+      "createdAt": "2026-11-06T03:00:00.000Z",
+      "hidden": false
+    },
+    {
+      "id": "r-seed-17",
+      "userId": "u-review-17",
+      "author": "Fajar Nugraha",
+      "targetType": "store",
+      "targetId": "s-cafe",
+      "rating": 5,
+      "comment": "Suka dengan kualitas dan perhatian pada kemasannya.",
+      "createdAt": "2026-11-05T03:00:00.000Z",
+      "hidden": false
+    },
+    {
+      "id": "r-seed-18",
+      "userId": "u-review-18",
+      "author": "Nadia Putri",
+      "targetType": "store",
+      "targetId": "s-cafe",
+      "rating": 5,
+      "comment": "Produknya sesuai deskripsi, penjual ramah dan responsif.",
+      "createdAt": "2026-11-04T03:00:00.000Z",
+      "hidden": false
+    },
+    {
+      "id": "r-seed-19",
+      "userId": "u-review-19",
+      "author": "Andi Saputra",
+      "targetType": "store",
+      "targetId": "s-cafe",
+      "rating": 5,
+      "comment": "Pilihan lokal yang berkualitas. Akan pesan lagi.",
+      "createdAt": "2026-11-03T03:00:00.000Z",
+      "hidden": false
+    },
+    {
+      "id": "r-seed-20",
+      "userId": "u-review-20",
+      "author": "Dina Maharani",
+      "targetType": "store",
+      "targetId": "s-cafe",
+      "rating": 5,
+      "comment": "Suka dengan kualitas dan perhatian pada kemasannya.",
+      "createdAt": "2026-11-02T03:00:00.000Z",
+      "hidden": false
+    },
+    {
+      "id": "r-seed-21",
+      "userId": "u-review-21",
+      "author": "Rizky Pratama",
+      "targetType": "store",
+      "targetId": "s-cafe",
+      "rating": 5,
+      "comment": "Produknya sesuai deskripsi, penjual ramah dan responsif.",
+      "createdAt": "2026-11-08T03:00:00.000Z",
+      "hidden": false
+    },
+    {
+      "id": "r-seed-22",
+      "userId": "u-review-22",
+      "author": "Ayu Lestari",
+      "targetType": "store",
+      "targetId": "s-cafe",
+      "rating": 5,
+      "comment": "Pilihan lokal yang berkualitas. Akan pesan lagi.",
+      "createdAt": "2026-11-07T03:00:00.000Z",
+      "hidden": false
+    },
+    {
+      "id": "r-seed-23",
+      "userId": "u-review-23",
+      "author": "Fajar Nugraha",
+      "targetType": "store",
+      "targetId": "s-cafe",
+      "rating": 5,
+      "comment": "Suka dengan kualitas dan perhatian pada kemasannya.",
+      "createdAt": "2026-11-06T03:00:00.000Z",
+      "hidden": false
+    },
+    {
+      "id": "r-seed-24",
+      "userId": "u-review-24",
+      "author": "Nadia Putri",
+      "targetType": "store",
+      "targetId": "s-cafe",
+      "rating": 5,
+      "comment": "Produknya sesuai deskripsi, penjual ramah dan responsif.",
+      "createdAt": "2026-11-05T03:00:00.000Z",
+      "hidden": false
+    },
+    {
+      "id": "r-seed-25",
+      "userId": "u-review-25",
+      "author": "Andi Saputra",
+      "targetType": "store",
+      "targetId": "s-cafe",
+      "rating": 5,
+      "comment": "Pilihan lokal yang berkualitas. Akan pesan lagi.",
+      "createdAt": "2026-11-04T03:00:00.000Z",
+      "hidden": false
+    },
+    {
+      "id": "r-seed-26",
+      "userId": "u-review-26",
+      "author": "Dina Maharani",
+      "targetType": "store",
+      "targetId": "s-cafe",
+      "rating": 5,
+      "comment": "Suka dengan kualitas dan perhatian pada kemasannya.",
+      "createdAt": "2026-11-03T03:00:00.000Z",
+      "hidden": false
+    },
+    {
+      "id": "r-seed-27",
+      "userId": "u-review-27",
+      "author": "Rizky Pratama",
+      "targetType": "store",
+      "targetId": "s-cafe",
+      "rating": 5,
+      "comment": "Produknya sesuai deskripsi, penjual ramah dan responsif.",
+      "createdAt": "2026-11-02T03:00:00.000Z",
+      "hidden": false
+    },
+    {
+      "id": "r-seed-28",
+      "userId": "u-review-28",
+      "author": "Ayu Lestari",
+      "targetType": "store",
+      "targetId": "s-cafe",
+      "rating": 5,
+      "comment": "Pilihan lokal yang berkualitas. Akan pesan lagi.",
+      "createdAt": "2026-11-08T03:00:00.000Z",
+      "hidden": false
+    },
+    {
+      "id": "r-seed-29",
+      "userId": "u-review-29",
+      "author": "Fajar Nugraha",
+      "targetType": "store",
+      "targetId": "s-cafe",
+      "rating": 5,
+      "comment": "Suka dengan kualitas dan perhatian pada kemasannya.",
+      "createdAt": "2026-11-07T03:00:00.000Z",
+      "hidden": false
+    },
+    {
+      "id": "r-seed-30",
+      "userId": "u-review-30",
+      "author": "Nadia Putri",
+      "targetType": "store",
+      "targetId": "s-cafe",
+      "rating": 5,
+      "comment": "Produknya sesuai deskripsi, penjual ramah dan responsif.",
+      "createdAt": "2026-11-06T03:00:00.000Z",
+      "hidden": false
+    },
+    {
+      "id": "r-seed-31",
+      "userId": "u-review-31",
+      "author": "Andi Saputra",
+      "targetType": "store",
+      "targetId": "s-cafe",
+      "rating": 5,
+      "comment": "Pilihan lokal yang berkualitas. Akan pesan lagi.",
+      "createdAt": "2026-11-05T03:00:00.000Z",
+      "hidden": false
+    },
+    {
+      "id": "r-seed-32",
+      "userId": "u-review-32",
+      "author": "Dina Maharani",
+      "targetType": "store",
+      "targetId": "s-cafe",
+      "rating": 5,
+      "comment": "Suka dengan kualitas dan perhatian pada kemasannya.",
+      "createdAt": "2026-11-04T03:00:00.000Z",
+      "hidden": false
+    },
+    {
+      "id": "r-seed-33",
+      "userId": "u-review-33",
+      "author": "Rizky Pratama",
+      "targetType": "store",
+      "targetId": "s-cafe",
+      "rating": 5,
+      "comment": "Produknya sesuai deskripsi, penjual ramah dan responsif.",
+      "createdAt": "2026-11-03T03:00:00.000Z",
+      "hidden": false
+    },
+    {
+      "id": "r-seed-34",
+      "userId": "u-review-34",
+      "author": "Ayu Lestari",
+      "targetType": "store",
+      "targetId": "s-cafe",
+      "rating": 5,
+      "comment": "Pilihan lokal yang berkualitas. Akan pesan lagi.",
+      "createdAt": "2026-11-02T03:00:00.000Z",
+      "hidden": false
+    },
+    {
+      "id": "r-seed-35",
+      "userId": "u-review-35",
+      "author": "Fajar Nugraha",
+      "targetType": "store",
+      "targetId": "s-cafe",
+      "rating": 5,
+      "comment": "Suka dengan kualitas dan perhatian pada kemasannya.",
+      "createdAt": "2026-11-08T03:00:00.000Z",
+      "hidden": false
+    },
+    {
+      "id": "r-seed-36",
+      "userId": "u-review-36",
+      "author": "Nadia Putri",
+      "targetType": "store",
+      "targetId": "s-cafe",
+      "rating": 5,
+      "comment": "Produknya sesuai deskripsi, penjual ramah dan responsif.",
+      "createdAt": "2026-11-07T03:00:00.000Z",
+      "hidden": false
+    },
+    {
+      "id": "r-seed-37",
+      "userId": "u-review-37",
+      "author": "Andi Saputra",
+      "targetType": "store",
+      "targetId": "s-cafe",
+      "rating": 5,
+      "comment": "Pilihan lokal yang berkualitas. Akan pesan lagi.",
+      "createdAt": "2026-11-06T03:00:00.000Z",
+      "hidden": false
+    },
+    {
+      "id": "r-seed-38",
+      "userId": "u-review-38",
+      "author": "Dina Maharani",
+      "targetType": "store",
+      "targetId": "s-cafe",
+      "rating": 5,
+      "comment": "Suka dengan kualitas dan perhatian pada kemasannya.",
+      "createdAt": "2026-11-05T03:00:00.000Z",
+      "hidden": false
+    },
+    {
+      "id": "r-seed-39",
+      "userId": "u-review-39",
+      "author": "Rizky Pratama",
+      "targetType": "store",
+      "targetId": "s-cafe",
+      "rating": 5,
+      "comment": "Produknya sesuai deskripsi, penjual ramah dan responsif.",
+      "createdAt": "2026-11-04T03:00:00.000Z",
+      "hidden": false
+    },
+    {
+      "id": "r-seed-40",
+      "userId": "u-review-40",
+      "author": "Ayu Lestari",
+      "targetType": "store",
+      "targetId": "s-cafe",
+      "rating": 5,
+      "comment": "Pilihan lokal yang berkualitas. Akan pesan lagi.",
+      "createdAt": "2026-11-03T03:00:00.000Z",
+      "hidden": false
+    },
+    {
+      "id": "r-seed-41",
+      "userId": "u-review-41",
+      "author": "Fajar Nugraha",
+      "targetType": "store",
+      "targetId": "s-cafe",
+      "rating": 5,
+      "comment": "Suka dengan kualitas dan perhatian pada kemasannya.",
+      "createdAt": "2026-11-02T03:00:00.000Z",
+      "hidden": false
+    },
+    {
+      "id": "r-seed-42",
+      "userId": "u-review-42",
+      "author": "Nadia Putri",
+      "targetType": "store",
+      "targetId": "s-cafe",
+      "rating": 5,
+      "comment": "Produknya sesuai deskripsi, penjual ramah dan responsif.",
+      "createdAt": "2026-11-08T03:00:00.000Z",
+      "hidden": false
+    },
+    {
+      "id": "r-seed-43",
+      "userId": "u-review-43",
+      "author": "Andi Saputra",
+      "targetType": "store",
+      "targetId": "s-cafe",
+      "rating": 5,
+      "comment": "Pilihan lokal yang berkualitas. Akan pesan lagi.",
+      "createdAt": "2026-11-07T03:00:00.000Z",
+      "hidden": false
+    },
+    {
+      "id": "r-seed-44",
+      "userId": "u-review-44",
+      "author": "Dina Maharani",
+      "targetType": "store",
+      "targetId": "s-cafe",
+      "rating": 5,
+      "comment": "Suka dengan kualitas dan perhatian pada kemasannya.",
+      "createdAt": "2026-11-06T03:00:00.000Z",
+      "hidden": false
+    },
+    {
+      "id": "r-seed-45",
+      "userId": "u-review-45",
+      "author": "Rizky Pratama",
+      "targetType": "store",
+      "targetId": "s-cafe",
+      "rating": 5,
+      "comment": "Produknya sesuai deskripsi, penjual ramah dan responsif.",
+      "createdAt": "2026-11-05T03:00:00.000Z",
+      "hidden": false
+    },
+    {
+      "id": "r-seed-46",
+      "userId": "u-review-46",
+      "author": "Ayu Lestari",
+      "targetType": "store",
+      "targetId": "s-cafe",
+      "rating": 5,
+      "comment": "Pilihan lokal yang berkualitas. Akan pesan lagi.",
+      "createdAt": "2026-11-04T03:00:00.000Z",
+      "hidden": false
+    },
+    {
+      "id": "r-seed-47",
+      "userId": "u-review-47",
+      "author": "Fajar Nugraha",
+      "targetType": "store",
+      "targetId": "s-cafe",
+      "rating": 5,
+      "comment": "Suka dengan kualitas dan perhatian pada kemasannya.",
+      "createdAt": "2026-11-03T03:00:00.000Z",
+      "hidden": false
+    },
+    {
+      "id": "rp-seed-0",
+      "userId": "u-rp-0",
+      "author": "Nadia Putri",
+      "targetType": "product",
+      "targetId": "p-001",
+      "rating": 4,
+      "comment": "Aromanya segar dan rasanya seimbang. Penjual membantu menjelaskan pilihan kopinya.",
+      "createdAt": "2026-11-08T03:00:00.000Z",
+      "hidden": false
+    },
+    {
+      "id": "rp-seed-1",
+      "userId": "u-rp-1",
+      "author": "Andi Saputra",
+      "targetType": "product",
+      "targetId": "p-001",
+      "rating": 5,
+      "comment": "Aromanya segar dan rasanya seimbang. Penjual membantu menjelaskan pilihan kopinya.",
+      "createdAt": "2026-11-08T03:00:00.000Z",
+      "hidden": false
+    },
+    {
+      "id": "rp-seed-2",
+      "userId": "u-rp-2",
+      "author": "Dina Maharani",
+      "targetType": "product",
+      "targetId": "p-001",
+      "rating": 5,
+      "comment": "Aromanya segar dan rasanya seimbang. Penjual membantu menjelaskan pilihan kopinya.",
+      "createdAt": "2026-11-08T03:00:00.000Z",
+      "hidden": false
+    },
+    {
+      "id": "rp-seed-3",
+      "userId": "u-rp-3",
+      "author": "Nadia Putri",
+      "targetType": "product",
+      "targetId": "p-001",
+      "rating": 5,
+      "comment": "Aromanya segar dan rasanya seimbang. Penjual membantu menjelaskan pilihan kopinya.",
+      "createdAt": "2026-11-08T03:00:00.000Z",
+      "hidden": false
+    },
+    {
+      "id": "rp-seed-4",
+      "userId": "u-rp-4",
+      "author": "Andi Saputra",
+      "targetType": "product",
+      "targetId": "p-001",
+      "rating": 5,
+      "comment": "Aromanya segar dan rasanya seimbang. Penjual membantu menjelaskan pilihan kopinya.",
+      "createdAt": "2026-11-08T03:00:00.000Z",
+      "hidden": false
+    },
+    {
+      "id": "rp-seed-5",
+      "userId": "u-rp-5",
+      "author": "Dina Maharani",
+      "targetType": "product",
+      "targetId": "p-001",
+      "rating": 5,
+      "comment": "Aromanya segar dan rasanya seimbang. Penjual membantu menjelaskan pilihan kopinya.",
+      "createdAt": "2026-11-08T03:00:00.000Z",
+      "hidden": false
+    },
+    {
+      "id": "rp-seed-6",
+      "userId": "u-rp-6",
+      "author": "Nadia Putri",
+      "targetType": "product",
+      "targetId": "p-001",
+      "rating": 5,
+      "comment": "Aromanya segar dan rasanya seimbang. Penjual membantu menjelaskan pilihan kopinya.",
+      "createdAt": "2026-11-08T03:00:00.000Z",
+      "hidden": false
+    },
+    {
+      "id": "rp-seed-7",
+      "userId": "u-rp-7",
+      "author": "Andi Saputra",
+      "targetType": "product",
+      "targetId": "p-001",
+      "rating": 5,
+      "comment": "Aromanya segar dan rasanya seimbang. Penjual membantu menjelaskan pilihan kopinya.",
+      "createdAt": "2026-11-08T03:00:00.000Z",
+      "hidden": false
+    },
+    {
+      "id": "rp-seed-8",
+      "userId": "u-rp-8",
+      "author": "Dina Maharani",
+      "targetType": "product",
+      "targetId": "p-001",
+      "rating": 5,
+      "comment": "Aromanya segar dan rasanya seimbang. Penjual membantu menjelaskan pilihan kopinya.",
+      "createdAt": "2026-11-08T03:00:00.000Z",
+      "hidden": false
+    },
+    {
+      "id": "rp-seed-9",
+      "userId": "u-rp-9",
+      "author": "Nadia Putri",
+      "targetType": "product",
+      "targetId": "p-001",
+      "rating": 5,
+      "comment": "Aromanya segar dan rasanya seimbang. Penjual membantu menjelaskan pilihan kopinya.",
+      "createdAt": "2026-11-08T03:00:00.000Z",
+      "hidden": false
+    },
+    {
+      "id": "rp-seed-10",
+      "userId": "u-rp-10",
+      "author": "Andi Saputra",
+      "targetType": "product",
+      "targetId": "p-001",
+      "rating": 5,
+      "comment": "Aromanya segar dan rasanya seimbang. Penjual membantu menjelaskan pilihan kopinya.",
+      "createdAt": "2026-11-08T03:00:00.000Z",
+      "hidden": false
+    },
+    {
+      "id": "rp-seed-11",
+      "userId": "u-rp-11",
+      "author": "Dina Maharani",
+      "targetType": "product",
+      "targetId": "p-001",
+      "rating": 5,
+      "comment": "Aromanya segar dan rasanya seimbang. Penjual membantu menjelaskan pilihan kopinya.",
+      "createdAt": "2026-11-08T03:00:00.000Z",
+      "hidden": false
+    }
+  ],
+  "reports": [
+    {
+      "status": "open",
+      "createdAt": "2026-11-08T02:12:00.000Z",
+      "decisionReason": "",
+      "id": "lap-001",
+      "targetType": "product",
+      "targetId": "p-001",
+      "reason": "Kategori tidak sesuai",
+      "description": "Mohon ditinjau kesesuaian konten dengan kategori produk.",
+      "reporterId": "u-buyer"
+    },
+    {
+      "status": "open",
+      "createdAt": "2026-11-08T02:12:00.000Z",
+      "decisionReason": "",
+      "id": "lap-002",
+      "targetType": "store",
+      "targetId": "s-anyam",
+      "reason": "Informasi tidak sesuai",
+      "description": "Mohon periksa kembali informasi kontak usaha pada profil toko.",
+      "reporterId": "u-buyer"
+    },
+    {
+      "status": "open",
+      "createdAt": "2026-11-08T02:12:00.000Z",
+      "decisionReason": "",
+      "id": "lap-003",
+      "targetType": "review",
+      "targetId": "r-seed-1",
+      "reason": "Spam",
+      "description": "Ada ulasan yang perlu diperiksa oleh moderator.",
+      "reporterId": "u-laras"
+    }
+  ]
+}

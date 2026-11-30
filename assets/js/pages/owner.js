@@ -112,7 +112,7 @@
               "warning",
             );
     return workspace(
-      `${pageHeader("Selamat berjualan, " + u.name.split(" ")[0] + ".", "Ini kabar terbaru " + s.name + " hari ini.", btn("Lihat Toko ↗", "toko.html?id=" + s.id, "outline-primary", 'target="_blank" rel="noopener"'))}${!s.active || s.moderationHidden ? notice("<strong>Toko sedang tidak tampil</strong>" + e(s.adminReason || "Toko dibatasi melalui pengelolaan admin. Hubungi bantuan untuk informasi lebih lanjut."), "danger") : ""}${status}<div class="stats-grid">${statsCard("Total produk", products.length, `${active} aktif · ${products.length - active} tidak tampil`, "products")}${statsCard("Kunjungan toko", s.visits.toLocaleString("id-ID"), "Statistik contoh periode ini", "store")}${statsCard("Pertanyaan produk", d.chats.filter((m) => m.thread === s.id && m.from === "user").length + (s.id === "s-cafe" ? 86 : 0), "Pesan dan pertanyaan contoh", "message")}</div><section class="panel"><div class="panel-toolbar"><h2>Produk Saya</h2>${btn("+ Tambah Produk", "umkm/produk-form.html")}</div>${products.length ? productRows(products.slice(0, 5), d) : empty("Belum ada produk", "Tambahkan produk pertama agar pembeli mengenal usaha Anda.", btn("Tambah Produk", "umkm/produk-form.html"))}</section>`,
+      `${pageHeader("Selamat berjualan, " + u.name.split(" ")[0] + ".", "Ini kabar terbaru " + s.name + " hari ini.", btn("Lihat Toko ↗", "toko.html?id=" + s.id, "outline-primary", 'target="_blank" rel="noopener"'))}${!s.active || s.moderationHidden ? notice("<strong>Toko sedang tidak tampil</strong>" + e(s.adminReason || "Toko dibatasi melalui pengelolaan admin. Hubungi bantuan untuk informasi lebih lanjut."), "danger") : ""}${status}<div class="stats-grid">${statsCard("Total produk", products.length, `${active} aktif · ${products.length - active} tidak tampil`, "products")}${statsCard("Kunjungan toko", Pasarin.backend ? "—" : s.visits.toLocaleString("id-ID"), Pasarin.backend ? "Statistik kunjungan belum tersedia" : "Statistik contoh periode ini", "store")}${statsCard("Pertanyaan produk", d.chats.filter((m) => m.thread === s.id && m.from === "user").length + (!Pasarin.backend && s.id === "s-cafe" ? 86 : 0), Pasarin.backend ? "Pesan yang tercatat" : "Pesan dan pertanyaan contoh", "message")}</div><section class="panel"><div class="panel-toolbar"><h2>Produk Saya</h2>${btn("+ Tambah Produk", "umkm/produk-form.html")}</div>${products.length ? productRows(products.slice(0, 5), d) : empty("Belum ada produk", "Tambahkan produk pertama agar pembeli mengenal usaha Anda.", btn("Tambah Produk", "umkm/produk-form.html"))}</section>`,
       d,
     );
   };
@@ -227,7 +227,7 @@
   Forms.identity = async (fd) => {
     const u = Pasarin.current();
     const wasOwner = u.role === "owner";
-    Pasarin.submitIdentity({
+    await Pasarin.submitIdentity({
       name: fd.get("name"),
       ktp: await UI.documentFile(fd.get("ktp")),
       nib: await UI.documentFile(fd.get("nib")),
@@ -241,7 +241,7 @@
   Forms.store = async (fd, form) => {
     const id = form.dataset.id || null;
     const old = Pasarin.snapshot().stores.find((s) => s.id === id) || {};
-    const storeId = Pasarin.saveStore(await storeValues(fd, old), id);
+    const storeId = await Pasarin.saveStore(await storeValues(fd, old), id);
     if (id) {
       App.render();
       UI.toast("Profil toko berhasil disimpan.");
@@ -252,7 +252,7 @@
     const d = Pasarin.snapshot();
     const old = d.products.find((p) => p.id === id),
       store = d.stores.find((s) => s.id === form.dataset.store);
-    Pasarin.saveProduct(await productValues(fd, old, store), id);
+    await Pasarin.saveProduct(await productValues(fd, old, store), id);
     location.href = url("umkm/produk.html?saved=1");
   };
   Forms["owner-product-filter"] = (fd) => {
@@ -270,8 +270,8 @@
     UI.confirm(
       "Hapus produk?",
       "Produk " + p.name + " akan dihapus dari toko dan katalog.",
-      () => {
-        Pasarin.deleteProduct(p.id);
+      async () => {
+        await Pasarin.deleteProduct(p.id);
         App.render();
         UI.toast("Produk berhasil dihapus.");
       },

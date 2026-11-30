@@ -144,7 +144,7 @@
     authShell(
       "Selamat datang kembali",
       "Masuk ke akun PASARIN Anda.",
-      `<form data-form="login" novalidate><div class="form-alert" aria-live="polite"></div>${field("Nama pengguna atau email", "login", "", { required: true, placeholder: "Masukkan nama pengguna atau email", attrs: 'autocomplete="username"' })}${field("Kata sandi", "password", "", { required: true, type: "password", placeholder: "Masukkan kata sandi", attrs: 'autocomplete="current-password"' })}<a class="auth-forgot" href="${url("lupa-sandi.html")}">Lupa kata sandi?</a><button class="btn btn-primary w-100" type="submit">Masuk</button></form>${socialButtons()}<p class="auth-bottom">Belum punya akun? <a href="${url("daftar.html" + nextSuffix())}">Daftar</a></p><p class="auth-explore">Hanya ingin menjelajah? Anda bisa melihat produk dan menghubungi toko tanpa masuk.</p><details class="demo-accounts"><summary>Coba dengan akun demo</summary><div class="demo-account-list">${[
+      `<form data-form="login" novalidate><div class="form-alert" aria-live="polite"></div>${field("Nama pengguna atau email", "login", "", { required: true, placeholder: "Masukkan nama pengguna atau email", attrs: 'autocomplete="username"' })}${field("Kata sandi", "password", "", { required: true, type: "password", placeholder: "Masukkan kata sandi", attrs: 'autocomplete="current-password"' })}<a class="auth-forgot" href="${url("lupa-sandi.html")}">Lupa kata sandi?</a><button class="btn btn-primary w-100" type="submit">Masuk</button></form>${Pasarin.backend ? "" : socialButtons()}<p class="auth-bottom">Belum punya akun? <a href="${url("daftar.html" + nextSuffix())}">Daftar</a></p><p class="auth-explore">Hanya ingin menjelajah? Anda bisa melihat produk dan menghubungi toko tanpa masuk.</p>${Pasarin.demoAccounts === false ? "" : `<details class="demo-accounts"><summary>Coba dengan akun demo</summary><div class="demo-account-list">${[
         ["buyer", "Pembeli", "pembeli@pasarin.id"],
         ["owner", "Pemilik UMKM", "umkm@pasarin.id"],
         ["admin", "Admin", "admin@pasarin.id"],
@@ -155,13 +155,13 @@
         )
         .join(
           "",
-        )}</div><p class="form-text mt-2">Kata sandi semua akun contoh: <strong>Demo12345</strong></p></details>`,
+        )}</div><p class="form-text mt-2">Kata sandi semua akun contoh: <strong>Demo12345</strong></p></details>`}`,
     );
   Views.register = () =>
     authShell(
       "Buat akun PASARIN",
       "Satu akun untuk menemukan produk lokal, berbagi ulasan, dan membuka toko.",
-      `<form data-form="register" novalidate><div class="form-alert" aria-live="polite"></div>${field("Nama pengguna", "username", "", { required: true, placeholder: "Masukkan nama pengguna", attrs: 'autocomplete="username" minlength="3" maxlength="30" pattern="[a-zA-Z0-9_.]{3,30}"', help: "Gunakan 3–30 huruf, angka, titik, atau garis bawah." })}${field("Email", "email", "", { required: true, type: "email", placeholder: "nama@contoh.id", attrs: 'autocomplete="email"' })}${field("Kata sandi", "password", "", { required: true, type: "password", placeholder: "Buat kata sandi", attrs: 'minlength="8" autocomplete="new-password"', help: "Gunakan minimal 8 karakter." })}${field("Konfirmasi kata sandi", "confirm", "", { required: true, type: "password", placeholder: "Ulangi kata sandi", attrs: 'minlength="8" autocomplete="new-password"' })}<button class="btn btn-primary w-100" type="submit">Daftar</button></form>${socialButtons()}<p class="auth-bottom">Sudah punya akun? <a href="${url("masuk.html" + nextSuffix())}">Masuk</a></p><p class="auth-explore">Anda tetap dapat menjelajahi katalog tanpa membuat akun. Demo lokal: gunakan data contoh.</p>`,
+      `<form data-form="register" novalidate><div class="form-alert" aria-live="polite"></div>${field("Nama pengguna", "username", "", { required: true, placeholder: "Masukkan nama pengguna", attrs: 'autocomplete="username" minlength="3" maxlength="30" pattern="[a-zA-Z0-9_.]{3,30}"', help: "Gunakan 3–30 huruf, angka, titik, atau garis bawah." })}${field("Email", "email", "", { required: true, type: "email", placeholder: "nama@contoh.id", attrs: 'autocomplete="email"' })}${field("Kata sandi", "password", "", { required: true, type: "password", placeholder: "Buat kata sandi", attrs: 'minlength="8" autocomplete="new-password"', help: "Gunakan minimal 8 karakter." })}${field("Konfirmasi kata sandi", "confirm", "", { required: true, type: "password", placeholder: "Ulangi kata sandi", attrs: 'minlength="8" autocomplete="new-password"' })}<button class="btn btn-primary w-100" type="submit">Daftar</button></form>${Pasarin.backend ? "" : socialButtons()}<p class="auth-bottom">Sudah punya akun? <a href="${url("masuk.html" + nextSuffix())}">Masuk</a></p><p class="auth-explore">Anda tetap dapat menjelajahi katalog tanpa membuat akun. ${Pasarin.backend ? "" : "Demo lokal: gunakan data contoh."}</p>`,
     );
   Views.forgot = () =>
     authShell(
@@ -279,9 +279,9 @@
     );
   };
   Forms.forgot = async (fd) => {
-    const token = Pasarin.requestRecovery(fd.get("email"));
+    const token = await Pasarin.requestRecovery(fd.get("email"));
     document.querySelector(".auth-form-wrap").innerHTML =
-      `<div class="success-icon">✓</div><h1>Periksa email Anda</h1><p class="auth-description">Jika email tersebut terdaftar, tautan pemulihan tersedia untuk akun Anda.</p>${notice("<strong>Kotak masuk demo</strong>Email tidak dikirim ke alamat asli. Gunakan tautan contoh di bawah untuk melanjutkan simulasi.", "info")}${token ? btn("Buka tautan pemulihan", "reset-sandi.html?token=" + encodeURIComponent(token)) : ""}<p class="auth-bottom"><a href="${url("masuk.html")}">Kembali ke halaman masuk</a></p>`;
+      `<div class="success-icon">✓</div><h1>Periksa email Anda</h1><p class="auth-description">Jika email tersebut terdaftar, tautan pemulihan tersedia untuk akun Anda.</p>${Pasarin.backend ? "" : notice("<strong>Kotak masuk demo</strong>Email tidak dikirim ke alamat asli. Gunakan tautan contoh di bawah untuk melanjutkan simulasi.", "info")}${token ? btn("Buka tautan pemulihan", "reset-sandi.html?token=" + encodeURIComponent(token)) : ""}<p class="auth-bottom"><a href="${url("masuk.html")}">Kembali ke halaman masuk</a></p>`;
   };
   Forms["reset-password"] = async (fd) => {
     if (fd.get("password") !== fd.get("confirm"))
@@ -338,8 +338,8 @@
       review ? "Ubah ulasan" : "Bagikan pengalaman Anda",
       `<p class="text-muted">Ulasan membantu pembeli mengenal usaha lokal. Gunakan pengalaman dan bahasa yang baik.</p><fieldset class="mb-4"><legend class="form-label">Rating *</legend><div class="rating-choice">${[1, 2, 3, 4, 5].map((n) => `<label><input type="radio" name="rating" value="${n}" required ${review?.rating === n ? "checked" : ""}>${n} <span class="stars">★</span></label>`).join("")}</div></fieldset>${field("Ulasan", "comment", review?.comment || "", { required: true, area: true, attrs: 'minlength="10" maxlength="1000"', placeholder: "Ceritakan pengalaman Anda, minimal 10 karakter." })}`,
       "Simpan ulasan",
-      (fd) => {
-        Pasarin.saveReview(type, id, fd.get("rating"), fd.get("comment"));
+      async (fd) => {
+        await Pasarin.saveReview(type, id, fd.get("rating"), fd.get("comment"));
         App.render();
         UI.toast("Ulasan berhasil disimpan.");
       },
@@ -366,8 +366,8 @@
         ].map((x) => ({ id: x, name: x })),
       )}${field("Keterangan", "description", "", { required: true, area: true, attrs: 'minlength="10" maxlength="1000"', placeholder: "Jelaskan hal yang perlu diperiksa, minimal 10 karakter." })}`,
       "Kirim laporan",
-      (fd) => {
-        Pasarin.report(type, id, fd.get("reason"), fd.get("description"));
+      async (fd) => {
+        await Pasarin.report(type, id, fd.get("reason"), fd.get("description"));
         UI.toast("Laporan terkirim. Admin akan memeriksanya.");
       },
     );

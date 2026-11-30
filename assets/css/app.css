@@ -1917,7 +1917,59 @@ body[data-page^="admin-"] .status-badge {
   line-height: 1.8;
   padding-left: 18px;
 }
-.skeleton-shell {
+.page-loader {
+  display: grid;
+  min-height: 100vh;
+  min-height: 100svh;
+  place-items: center;
+  padding: 24px;
+  background: radial-gradient(ellipse at 50% 42%, #f2f7ff 0, #fff 65%);
+}
+.page-loader__card {
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  width: min(100%, 320px);
+  padding: 28px 24px;
+  border: 1px solid #dbe7f8;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 12px 36px rgba(12, 47, 99, 0.08);
+  color: #334f75;
+  text-align: center;
+}
+.page-loader__logo {
+  display: block;
+  width: 154px;
+  height: auto;
+}
+.page-loader__card p {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+.page-loader__track {
+  width: min(100%, 164px);
+  height: 4px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: var(--blue-light);
+}
+.page-loader__track::after {
+  content: "";
+  display: block;
+  width: 42%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--blue), #78b4ff);
+  transform: translateX(69%);
+}
+@media (scripting: none) {
+  .page-loader {
+    display: none;
+  }
+}
+.page-error {
   padding: 80px;
   text-align: center;
   color: var(--muted);
@@ -2622,7 +2674,7 @@ body[data-page^="admin-"] .status-badge {
   .onboarding-main > .panel {
     padding: 20px;
   }
-  .skeleton-shell {
+  .page-error {
     padding: 48px 20px;
   }
   .app-table:not(.table-cards) {

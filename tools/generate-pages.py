@@ -59,7 +59,15 @@ for name,(page,title) in pages.items():
 </head>
 <body data-page="{page}" data-base="{base}" class="loading">
   <a class="skip-link" href="#main-content">Lewati ke konten</a>
-  <div id="app"><main class="skeleton-shell"><h1>PASARIN</h1><p>Menyiapkan pilihan lokal untuk Anda…</p></main></div>
+  <div id="app">
+    <main id="main-content" class="page-loader">
+      <div class="page-loader__card" role="status">
+        <img class="page-loader__logo" src="{base}assets/images/pasarin-loading-logo.webp" width="154" height="38" alt="PASARIN">
+        <p>Memuat halaman…</p>
+        <div class="page-loader__track" aria-hidden="true"></div>
+      </div>
+    </main>
+  </div>
   <noscript><p class="alert alert-warning m-4">Aktifkan JavaScript untuk mencoba katalog dan fitur interaktif PASARIN.</p></noscript>
   <div class="modal fade" id="app-modal" tabindex="-1" aria-labelledby="app-modal-title" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
