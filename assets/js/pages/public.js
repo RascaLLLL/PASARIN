@@ -56,35 +56,6 @@
           )
     }</section>`;
   }
-  Views.catalog = (d) => {
-    const query = (q().get("q") || "").trim(),
-      categoryId = q().get("category") || "";
-    const active = d.categories.find((c) => c.id === categoryId);
-    const all = d.products.filter(Pasarin.visibleProduct);
-    const products = all.filter(
-      (p) =>
-        (!active || p.categoryId === active.id) &&
-        (!query ||
-          (
-            p.name +
-            " " +
-            p.type +
-            " " +
-            d.stores.find((s) => s.id === p.storeId)?.name
-          )
-            .toLocaleLowerCase("id")
-            .includes(query.toLocaleLowerCase("id"))),
-    );
-    const searching = !!query || !!active;
-    const hero = !searching
-      ? `<section class="catalog-hero"><div class="hero-copy"><div class="hero-eyebrow">PILIHAN LOKAL, KEBAHAGIAAN SEHARI-HARI</div><h1><span class="desktop-copy">Produk bermakna, lebih dekat dari rumah.</span><span class="mobile-copy">Produk lokal,<br>lebih dekat.</span></h1><p><span class="desktop-copy">Temukan produk pilihan dari pelaku usaha Indonesia. Usaha kecil, sepenuh hati.</span><span class="mobile-copy">Usaha kecil, sepenuh hati.</span></p><a class="btn btn-primary" href="#produk">Jelajahi produk →</a></div><div class="hero-picture"><img src="${media(A("catalog_desktop", "imgKoleksiProdukLokal"))}" alt="Koleksi kerajinan, tas, dan produk lokal Indonesia"></div></section><div class="shopping-notes"><span>${icon("store")}Dukung usaha lokal</span><span>${icon("chat")}Pesan melalui WhatsApp toko</span></div>`
-      : "";
-    return publicShell(
-      `<div class="catalog-stack">${hero}<section class="catalog-intro" id="produk"><h${searching ? "1" : "2"}>${query ? "Hasil pencarian “" + e(query) + "”" : active ? e(active.name) : "Temukan favorit lokalmu"}</h${searching ? "1" : "2"}><p>${searching ? "Temukan pilihan produk dari pelaku usaha lokal." : "Jelajahi tanpa masuk. Hubungi penjual langsung untuk bertransaksi."}</p></section><nav class="category-pills" aria-label="Filter kategori"><a class="category-pill ${!active ? "active" : ""}" href="${url("index.html" + (query ? "?q=" + encodeURIComponent(query) : ""))}">Semua produk</a>${d.categories.map((c) => `<a class="category-pill ${c.id === active?.id ? "active" : ""}" href="${url("index.html?category=" + c.id + (query ? "&q=" + encodeURIComponent(query) : ""))}">${e(c.name)}</a>`).join("")}</nav>${searching ? `<div class="catalog-results-line"><span>${products.length} produk ditemukan</span><a href="${url("index.html")}">Reset pencarian & filter</a></div>` : ""}${products.length ? `<section class="product-grid" aria-label="Daftar produk">${products.map((p) => productCard(p, d)).join("")}</section>` : empty("Produk belum ditemukan", "Coba kata kunci lain atau ubah kategori untuk menemukan produk lokal pilihan.", btn("Lihat semua produk", "index.html", "outline-primary"))}</div>`,
-      d,
-      query,
-    );
-  };
   Views.product = (d) => {
     const product = d.products.find((p) => p.id === q().get("id"));
     const user = Pasarin.current();

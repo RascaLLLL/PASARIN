@@ -2,7 +2,7 @@ const path=require('node:path');
 const fs=require('node:fs');
 const {chromium}=require(process.env.PASARIN_PLAYWRIGHT_PATH||'C:/Program Files/WindowsApps/OpenAI.CodexPrimaryRuntime.v26-1105-1297-0_26.1105.1297.0_x64__3k8sg7r9htsxt/dependencies/node/node_modules/playwright');
 (async()=>{
- const root=path.resolve(__dirname,'..');fs.mkdirSync(path.join(root,'output/screenshots'),{recursive:true});
+ const root=path.resolve(__dirname,'../..');fs.mkdirSync(path.join(root,'output/screenshots'),{recursive:true});
  const browser=await chromium.launch({headless:true,executablePath:process.env.PASARIN_BROWSER||'C:/Program Files/Google/Chrome/Application/chrome.exe'});
  const page=await browser.newPage({viewport:{width:1440,height:1000}});
  const errors=[];page.on('pageerror',error=>errors.push(error.message));

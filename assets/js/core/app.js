@@ -91,10 +91,15 @@
         return;
       }
       try {
-        document.getElementById("app").innerHTML = (
-          Views[page] || Views.notfound
-        )(Pasarin.snapshot());
+        const root = document.getElementById("app");
+        const firstRender = document.body.classList.contains("loading");
+        root.innerHTML = (Views[page] || Views.notfound)(Pasarin.snapshot());
         document.body.classList.remove("loading");
+        window.PasarinCarousel?.mount(root);
+        if (firstRender && location.hash) {
+          document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: "instant" });
+        }
+        window.PasarinCatalog?.mount(root);
         window.PasarinMotion?.afterRender();
       } catch (error) {
         console.error(error);

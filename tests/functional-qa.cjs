@@ -1,15 +1,8 @@
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
-let pw;
-try {
-  pw = require("playwright");
-} catch {
-  pw = require("C:/Program Files/WindowsApps/OpenAI.CodexPrimaryRuntime.v26-1105-1297-0_26.1105.1297.0_x64__3k8sg7r9htsxt/dependencies/node/node_modules/playwright");
-}
-const BASE = process.env.PASARIN_TEST_URL || "http://127.0.0.1:4173/";
-const OUT = path.resolve(__dirname, "../output/functional-qa");
-fs.mkdirSync(OUT, { recursive: true });
+const { base: BASE, launchBrowser, outputDirectory } = require("./support/browser.cjs");
+const OUT = outputDirectory("functional");
 const only = process.argv.find((a) => a.startsWith("--only="))?.slice(7);
 const fixture = {
   name: "gambar-contoh.png",
@@ -203,12 +196,7 @@ async function productFields(p, name) {
 }
 
 (async () => {
-  browser = await pw.chromium.launch({
-    headless: true,
-    executablePath:
-      process.env.PASARIN_BROWSER ||
-      "C:/Program Files/Google/Chrome/Application/chrome.exe",
-  });
+  browser = await launchBrowser();
   await testcase(
     "AUTH-01",
     "Admin logout: one physical click while page transition is active",
@@ -452,6 +440,10 @@ async function productFields(p, name) {
     async (p) => {
       await go(p);
       assert.equal(await p.locator(".product-card").count(), 16);
+      await p.locator(".catalog-section-copy").getByRole("link", { name: "Lihat semua produk" }).click();
+      await p.waitForURL(/semua=1/);
+      await ready(p);
+      assert.equal(await p.locator(".product-grid .product-card").count(), 16);
       await go(p, "index.html?category=c-food");
       await p.locator("#global-search").fill("Arabica");
       await p.locator("#global-search").press("Enter");

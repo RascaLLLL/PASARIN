@@ -21,7 +21,7 @@ All dimensions below come from high-fidelity `get_design_context` responses, not
 
 ## Asset rules
 
-- Runtime dictionary: `assets/js/figma-assets.js`, global `window.PASARIN_ASSETS`.
+- Runtime dictionary: `assets/js/data/figma-assets.js`, global `window.PASARIN_ASSETS`.
 - All dictionary values are local project-relative paths. Source URLs occur only under `tmp/figma`.
 - All167 assets exist and are nonempty; 91 unique content hashes. Duplicates were retained at their semantic paths so current references do not break.
 - SVG root dimensions are preserved. `icon-dimensions.json` lists every icon's natural width, height and viewBox.

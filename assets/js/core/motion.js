@@ -9,6 +9,7 @@
   let firstRender = true;
   let renderFrame = 0;
   let navigationTimer = 0;
+  let catalogObserver;
   const ease = "cubic-bezier(.22, 1, .36, 1)";
 
   function animate(element, keyframes, options = {}) {
@@ -32,7 +33,7 @@
   }
 
   function localDestination(anchor) {
-    if (!anchor || anchor.hasAttribute("download") || anchor.dataset.action)
+    if (!anchor || anchor.hasAttribute("download") || anchor.dataset.action || anchor.hasAttribute("data-catalog-filter"))
       return null;
     if (anchor.target && anchor.target !== "_self") return null;
     let destination;
@@ -103,7 +104,14 @@
   window.addEventListener("pagereveal", (event) => {
     clearNavigation();
     incomingTransition = event.viewTransition || null;
-    if (preference.matches) incomingTransition?.skipTransition();
+    const params = new URLSearchParams(location.search);
+    const catalogResults = document.body?.dataset.page === "catalog" &&
+      ["semua", "category", "q"].some((key) => params.has(key));
+    if (incomingTransition && (preference.matches || catalogResults)) {
+      // A deliberate skip rejects ready even though the navigation still succeeds.
+      incomingTransition.ready.catch(() => {});
+      incomingTransition.skipTransition();
+    }
     if (incomingTransition) {
       const current = incomingTransition;
       current.finished.then(
@@ -121,6 +129,7 @@
     if (!preference.matches) return;
     running.forEach((animation) => animation.cancel());
     running.clear();
+    catalogObserver?.disconnect();
     incomingTransition?.skipTransition();
     document.activeViewTransition?.skipTransition();
   });
@@ -133,11 +142,38 @@
       const image = event.target;
       if (!(image instanceof HTMLImageElement) || !image.matches(imageSelector))
         return;
+      if (image.closest(".catalog-browse-content")) return;
       if (incomingTransition || document.activeViewTransition) return;
       animate(image, [{ opacity: 0.35 }, { opacity: 1 }], { duration: 200 });
     },
     true,
   );
+
+  function animateCatalog(main) {
+    if (!incomingTransition && !document.activeViewTransition) {
+      main.querySelectorAll("[data-hero-enter]").forEach((element, index) => {
+        animate(element, [
+          { opacity: 0.45, transform: "translateY(12px)" },
+          { opacity: 1, transform: "none" },
+        ], { duration: 420, delay: index * 55 });
+      });
+      animate(main.querySelector(".catalog-hero-media img"), [
+        { transform: "scale(1.045)" }, { transform: "scale(1)" },
+      ], { duration: 650 });
+    }
+    if (!("IntersectionObserver" in window)) return;
+    catalogObserver = new IntersectionObserver((entries, observer) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        observer.unobserve(entry.target);
+        animate(entry.target, [
+          { opacity: 0.66, transform: "translateY(8px)" },
+          { opacity: 1, transform: "none" },
+        ], { duration: 340 });
+      }
+    }, { threshold: 0.12 });
+    main.querySelectorAll("[data-catalog-reveal]").forEach((element) => catalogObserver.observe(element));
+  }
 
   function afterRender() {
     const initial = firstRender;
@@ -145,12 +181,21 @@
     document
       .querySelectorAll(".workspace-nav a.active")
       .forEach((link) => link.setAttribute("aria-current", "page"));
+    catalogObserver?.disconnect();
     if (preference.matches) return;
     cancelAnimationFrame(renderFrame);
     renderFrame = requestAnimationFrame(() => {
       if (document.querySelector(".modal.show, .offcanvas.show")) return;
       const main = document.getElementById("main-content");
       if (!main) return;
+      if (main.classList.contains("catalog-home")) {
+        if (initial) animateCatalog(main);
+        return;
+      }
+      if (main.classList.contains("catalog-browse-main")) {
+        if (initial) catalogResults(main.querySelector(".catalog-browse-content"));
+        return;
+      }
       let targets = [];
       if (initial && main.classList.contains("workspace-main")) {
         targets = Array.from(
@@ -191,6 +236,13 @@
     });
   }
 
+  function catalogResults(content) {
+    animate(content, [
+      { opacity: 0.6, transform: "translateY(4px)" },
+      { opacity: 1, transform: "none" },
+    ], { duration: 170 });
+  }
+
   async function swapImage(image, source) {
     const token = {};
     swaps.set(image, token);
@@ -211,6 +263,7 @@
 
   window.PasarinMotion = {
     afterRender,
+    catalogResults,
     swapImage,
     reduced: () => preference.matches,
   };

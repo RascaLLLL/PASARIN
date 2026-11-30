@@ -49,9 +49,9 @@ for source in sorted(TMP.glob('*.tsx')):
         image_geometry.append({'variable':match.group(1), 'element':match.group(0), 'preceding_context':code[max(0,match.start()-500):match.start()]})
     summaries[frame] = {'reference':str(source.relative_to(ROOT)), 'screenshot':str(source.with_suffix('.png').relative_to(ROOT)) if source.with_suffix('.png').exists() else None, 'asset_count':len(frame_records), 'labels':labels, 'image_geometry':image_geometry}
 
-(ROOT/'assets/js/figma-assets.js').write_text('window.PASARIN_ASSETS = '+json.dumps(frames,ensure_ascii=False,indent=2)+';\n',encoding='utf-8')
+(ROOT/'assets/js/data/figma-assets.js').write_text('window.PASARIN_ASSETS = '+json.dumps(frames,ensure_ascii=False,indent=2)+';\n',encoding='utf-8')
 (TMP/'asset-sources.json').write_text(json.dumps(records,ensure_ascii=False,indent=2),encoding='utf-8')
 (TMP/'reference-summary.json').write_text(json.dumps(summaries,ensure_ascii=False,indent=2),encoding='utf-8')
 (TMP/'icon-dimensions.json').write_text(json.dumps([{'frame':r['frame'],'variable':r['variable'],'path':r['path'],**r['dimensions']} for r in records if r['path'].endswith('.svg')],ensure_ascii=False,indent=2),encoding='utf-8')
-assert 'figma.com' not in (ROOT/'assets/js/figma-assets.js').read_text()
+assert 'figma.com' not in (ROOT/'assets/js/data/figma-assets.js').read_text(encoding='utf-8')
 print(json.dumps({'frames':len(frames),'assets':len(records),'unique_content':len(hashes),'screenshots':len(list(TMP.glob('*.png'))),'total_mb':round(sum(r['bytes'] for r in records)/1024/1024,2),'keys':list(frames)},indent=2))

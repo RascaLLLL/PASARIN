@@ -1,15 +1,8 @@
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
-let playwright;
-try {
-  playwright = require("playwright");
-} catch {
-  playwright = require("C:/Program Files/WindowsApps/OpenAI.CodexPrimaryRuntime.v26-1105-1297-0_26.1105.1297.0_x64__3k8sg7r9htsxt/dependencies/node/node_modules/playwright");
-}
-const BASE = process.env.PASARIN_TEST_URL || "http://127.0.0.1:4173/";
-const OUT = path.resolve(__dirname, "../output/ui-refinement");
-fs.mkdirSync(OUT, { recursive: true });
+const { base: BASE, launchBrowser, outputDirectory } = require("./support/browser.cjs");
+const OUT = outputDirectory("ui");
 let browser, page;
 const errors = [],
   checks = [],
@@ -122,12 +115,7 @@ async function submitDialog(reason) {
   await page.waitForTimeout(240);
 }
 (async () => {
-  browser = await playwright.chromium.launch({
-    headless: true,
-    executablePath:
-      process.env.PASARIN_BROWSER ||
-      "C:/Program Files/Google/Chrome/Application/chrome.exe",
-  });
+  browser = await launchBrowser();
   const context = await browser.newContext({
     viewport: { width: 1440, height: 1000 },
     reducedMotion: "no-preference",
@@ -143,15 +131,68 @@ async function submitDialog(reason) {
   page.on("pageerror", (error) => errors.push(error.message));
   await go();
   await step("Cache validation and stable static assets", async () => {
-    const result = await fetch(BASE + "assets/js/motion.js");
+    const result = await fetch(BASE + "assets/js/core/motion.js");
     const etag = result.headers.get("etag");
     assert.ok(etag);
-    const unchanged = await fetch(BASE + "assets/js/motion.js", {
+    const unchanged = await fetch(BASE + "assets/js/core/motion.js", {
       headers: { "If-None-Match": etag },
     });
     assert.equal(unchanged.status, 304);
     const asset = await fetch(BASE + "assets/vendor/bootstrap.min.css");
     assert.match(asset.headers.get("cache-control"), /max-age=86400/);
+  });
+  await screenshot("catalog-desktop");
+  await page.setViewportSize({ width: 390, height: 844 });
+  await assertLayout("", 390);
+  await screenshot("catalog-mobile");
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await step("Catalog underline follows sections and category filters keep the page and history", async () => {
+    await go();
+    const nav = page.locator(".catalog-navigation");
+    const filters = page.locator(".catalog-filter-links");
+    await nav.getByRole("link", { name: "Katalog", exact: true }).click();
+    await nav.locator('a[href="#produk"][aria-current="location"]').waitFor();
+    await page.waitForFunction(() => {
+      const current = document.querySelector(".catalog-navigation [aria-current]").getBoundingClientRect();
+      const line = document.querySelector(".catalog-navigation-line").getBoundingClientRect();
+      return location.hash === "#produk" && Math.abs(current.left - line.left) < 1 &&
+        Math.abs(current.width - line.width) < 1;
+    });
+    await go("index.html#ulasan");
+    await nav.locator('a[href="#ulasan"][aria-current="location"]').waitFor();
+    await page.waitForTimeout(200);
+    await page.locator("#produk").evaluate((section) => section.scrollIntoView({ behavior: "instant" }));
+    await nav.locator('a[href="#produk"][aria-current="location"]').waitFor();
+    await nav.getByRole("link", { name: "Cara belanja", exact: true }).click();
+    await nav.locator('a[href="#cara-belanja"][aria-current="location"]').waitFor();
+
+    await go("index.html?semua=1");
+    await page.evaluate(() => { window.__catalogFilterDocument = document.querySelector(".catalog-filter-links"); });
+    await filters.getByRole("link", { name: "Makanan & minuman" }).click();
+    await page.waitForURL(/category=c-food/);
+    assert.equal(await page.locator("h1").textContent(), "Makanan & minuman");
+    assert.equal(await nav.locator("[aria-current]").textContent(), "Katalog");
+    await screenshot("category-desktop");
+    await filters.getByRole("link", { name: "Rumah & gaya hidup" }).click();
+    await page.waitForURL(/category=c-home/);
+    assert.equal(await page.locator("h1").textContent(), "Rumah & gaya hidup");
+    assert.equal(await page.locator(".catalog-single-product .product-card").count(), 1);
+    assert.equal(await page.evaluate(() => window.__catalogFilterDocument === document.querySelector(".catalog-filter-links")), true);
+    await page.goBack();
+    await filters.locator('[data-category-id="c-food"][aria-current="page"]').waitFor();
+    assert.equal(await page.locator("h1").textContent(), "Makanan & minuman");
+    await page.goForward();
+    await filters.locator('[data-category-id="c-home"][aria-current="page"]').waitFor();
+    await page.reload();
+    await ready();
+    assert.equal(await page.locator(".catalog-single-product .product-card").count(), 1);
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    await assertLayout("index.html?category=c-home", 390);
+    await screenshot("category-mobile");
+    await page.setViewportSize({ width: 320, height: 780 });
+    await assertLayout("index.html?category=c-food", 320);
+    await page.setViewportSize({ width: 1440, height: 1000 });
   });
   await login("admin@pasarin.id");
   await step(
@@ -331,10 +372,50 @@ async function submitDialog(reason) {
         await page.locator(".review-section").innerText(),
         /Ulasan audit/,
       );
-      await go();
-      await screenshot("catalog-desktop");
     },
   );
+  await step("Product and review carousels support mouse drag, horizontal wheel and keyboard", async () => {
+    await page.setViewportSize({ width: 1440, height: 1000 });
+    await go();
+    const homeUrl = page.url();
+    for (const id of ["karusel-produk", "karusel-ulasan"]) {
+      const track = page.locator(`#${id}`);
+      await track.scrollIntoViewIfNeeded();
+      const link = await track.locator("a").first().boundingBox();
+      const x = link.x + link.width / 2;
+      const y = link.y + link.height / 2;
+      await page.mouse.move(x, y);
+      await page.mouse.down();
+      await page.mouse.move(x - 260, y, { steps: 16 });
+      assert.ok(await track.evaluate((element) => element.scrollLeft > 25), `${id} follows the mouse`);
+      await page.mouse.up();
+      assert.equal(page.url(), homeUrl, `${id} drag must not open a link`);
+
+      await track.press("Home");
+      await page.waitForFunction((target) => document.getElementById(target).scrollLeft < 2, id);
+      const scrollBox = await track.boundingBox();
+      await page.mouse.move(scrollBox.x + scrollBox.width / 2, scrollBox.y + scrollBox.height / 2);
+      await page.mouse.wheel(240, 0);
+      await page.waitForFunction((target) => document.getElementById(target).scrollLeft > 25, id);
+
+      await track.press("End");
+      const region = track.locator("..");
+      await region.locator('[data-carousel-next][aria-disabled="true"]').waitFor();
+      await region.locator("[data-carousel-prev]").click();
+      await region.locator('[data-carousel-next][aria-disabled="false"]').waitFor();
+      await track.press("Home");
+      await region.locator('[data-carousel-prev][aria-disabled="true"]').waitFor();
+      await track.press("ArrowRight");
+      await region.locator('[data-carousel-prev][aria-disabled="false"]').waitFor();
+    }
+    await go("index.html#ulasan");
+    assert.match(await page.locator("#ulasan h2").innerText(), /Apa kata mereka/);
+    await page.setViewportSize({ width: 320, height: 780 });
+    await assertLayout("", 320);
+    for (const id of ["karusel-produk", "karusel-ulasan"]) {
+      assert.equal(await page.locator(`#${id}`).evaluate((track) => track.scrollWidth > track.clientWidth), true, `${id} must remain horizontally scrollable on mobile`);
+    }
+  });
   await step(
     "Reduced motion disables page, card and gallery animations",
     async () => {

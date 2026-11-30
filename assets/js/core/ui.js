@@ -111,18 +111,23 @@
   function pageHeader(title, description, action = "", back = "") {
     return `<div class="page-heading">${back ? `<a class="back-link" href="${url(back)}">← Kembali</a>` : ""}<div class="heading-row"><div><h1>${e(title)}</h1><p>${e(description)}</p></div>${action}</div></div>`;
   }
-  function publicHeader(d, q = "") {
+  function publicHeader(d, q, { catalog, navigation }) {
     const user = Pasarin.current();
     const mobileMenu = `<div class="public-mobile-nav dropdown"><button class="public-menu-button" data-bs-toggle="dropdown" aria-expanded="false"><span aria-hidden="true">☰</span> Menu</button><ul class="dropdown-menu dropdown-menu-end">${user ? `<li><span class="dropdown-item-text text-muted">${e(user.name)}</span></li><li><a class="dropdown-item" href="${url("akun.html")}">Akun saya</a></li>` : `<li><a class="dropdown-item" href="${url("masuk.html")}">Masuk</a></li><li><a class="dropdown-item" href="${url("daftar.html")}">Daftar akun</a></li>`}<li><a class="dropdown-item" href="${url(user?.role === "admin" ? "admin/index.html" : user?.role === "owner" ? "umkm/toko-saya.html" : "umkm/buka-toko.html")}">${user?.role === "admin" ? "Administrasi" : user?.role === "owner" ? "Toko saya" : "Buka toko"}</a></li><li><a class="dropdown-item" href="${url("bantuan.html")}">Pusat Bantuan</a></li>${user ? '<li><button class="dropdown-item text-danger" data-action="logout">Keluar</button></li>' : ""}</ul></div>`;
-    return `<header class="public-header"><div class="public-header-main"><div class="header-brand">${logo()}</div><form class="search-form" data-form="search" role="search">${icon("search")}<label class="visually-hidden" for="global-search">Cari produk atau toko</label><input id="global-search" name="q" type="search" value="${e(q)}" placeholder="Cari produk lokal atau nama toko" autocomplete="off"><button class="visually-hidden" type="submit">Cari</button></form><div class="public-account">${user ? `<button class="icon-button" data-action="open-chat" aria-label="Buka pesan">${icon("chat")}</button><div class="dropdown"><button class="account-button" data-bs-toggle="dropdown" aria-expanded="false">${avatar(user.name)}<span class="account-name">${e(user.name.split(" ")[0])}</span>${icon("chevron")}</button><ul class="dropdown-menu dropdown-menu-end"><li><a class="dropdown-item" href="${url("akun.html")}">Akun saya</a></li>${user.role === "admin" ? `<li><a class="dropdown-item" href="${url("admin/index.html")}">Administrasi</a></li>` : `<li><a class="dropdown-item" href="${url(user.role === "owner" ? "umkm/toko-saya.html" : "umkm/buka-toko.html")}">${user.role === "owner" ? "Toko saya" : "Buka toko"}</a></li>`}<li><a class="dropdown-item" href="${url("bantuan.html")}">Pusat Bantuan</a></li><li><hr class="dropdown-divider"></li><li><button class="dropdown-item text-danger" data-action="logout">Keluar</button></li></ul></div>` : `${btn("Masuk", "masuk.html", "outline-primary")}${btn("Daftar", "daftar.html")}`}</div></div>${mobileMenu}<nav class="category-nav" aria-label="Kategori produk"><a href="${url("index.html")}">Semua kategori</a>${d.categories.map((c) => `<a href="${url("index.html?category=" + encodeURIComponent(c.id))}">${e(c.name)}</a>`).join("")}</nav></header>`;
+    const searchButton = catalog
+      ? '<button class="btn btn-primary" type="submit">Cari</button>'
+      : '<button class="visually-hidden" type="submit">Cari</button>';
+    const categoryNavigation = navigation ? "" : `<nav class="category-nav" aria-label="Kategori produk"><a href="${url("index.html")}">Semua kategori</a>${d.categories.map((c) => `<a href="${url("index.html?category=" + encodeURIComponent(c.id))}">${e(c.name)}</a>`).join("")}</nav>`;
+    return `<header class="public-header${catalog ? " catalog-header" : ""}${navigation ? " catalog-header-home" : ""}"><div class="public-header-main"><div class="header-brand">${logo()}</div><form class="search-form" data-form="search" role="search">${icon("search")}<label class="visually-hidden" for="global-search">Cari produk atau toko</label><input id="global-search" name="q" type="search" value="${e(q)}" placeholder="Cari produk lokal atau nama toko" autocomplete="off">${searchButton}</form><div class="public-account">${user ? `<button class="icon-button" data-action="open-chat" aria-label="Buka pesan">${icon("chat")}</button><div class="dropdown"><button class="account-button" data-bs-toggle="dropdown" aria-expanded="false">${avatar(user.name)}<span class="account-name">${e(user.name.split(" ")[0])}</span>${icon("chevron")}</button><ul class="dropdown-menu dropdown-menu-end"><li><a class="dropdown-item" href="${url("akun.html")}">Akun saya</a></li>${user.role === "admin" ? `<li><a class="dropdown-item" href="${url("admin/index.html")}">Administrasi</a></li>` : `<li><a class="dropdown-item" href="${url(user.role === "owner" ? "umkm/toko-saya.html" : "umkm/buka-toko.html")}">${user.role === "owner" ? "Toko saya" : "Buka toko"}</a></li>`}<li><a class="dropdown-item" href="${url("bantuan.html")}">Pusat Bantuan</a></li><li><hr class="dropdown-divider"></li><li><button class="dropdown-item text-danger" data-action="logout">Keluar</button></li></ul></div>` : `${btn("Masuk", "masuk.html", "outline-primary")}${btn("Daftar", "daftar.html")}`}</div></div>${mobileMenu}${categoryNavigation}</header>`;
   }
   function footer() {
     return `<footer class="public-footer"><div><a class="footer-brand" href="${url("index.html")}">pasarin</a><span>Temukan lokal. Dukung usaha Indonesia.</span></div><nav aria-label="Tautan tambahan"><a href="${url("bantuan.html")}">Pusat Bantuan</a><a href="${url("umkm/buka-toko.html")}">Buka toko</a><button class="text-button" data-action="demo-guide">Panduan demo</button></nav><small>© 2026 PASARIN. Untuk usaha lokal Indonesia.</small></footer>`;
   }
-  function publicShell(content, d, q = "") {
+  function publicShell(content, d, q = "", options = {}) {
     return (
-      publicHeader(d, q) +
-      `<main id="main-content" class="public-main">${content}</main>` +
+      publicHeader(d, q, options) +
+      (options.navigation || "") +
+      `<main id="main-content" class="public-main${options.mainClass ? " " + options.mainClass : ""}">${content}</main>` +
       footer()
     );
   }
@@ -225,7 +230,7 @@
     await dialogCallback?.(fd, form);
     closeModal();
   }
-  function productCard(p, d, context = "catalog") {
+  function productCard(p, d, context = "catalog", { showStore = false } = {}) {
     const store = d.stores.find((s) => s.id === p.storeId);
     const n = /^p-\d{3}$/.test(p.id) ? Number(p.id.slice(2)) - 1 : -1;
     const original = A("catalog_desktop", "imgFotoProduk" + (n || ""));
@@ -258,7 +263,8 @@
         ? A(sourceContext, variants[context][p.id], p.images[0])
         : p.images[0];
     const crop = seeded ? "photo-" + context + "-" + p.id : "";
-    return `<article class="product-card"><a class="product-picture ${crop}" href="${url("produk.html?id=" + p.id)}" aria-label="Lihat ${e(p.name)}"><img src="${media(source)}" alt="${e(p.name)}" loading="lazy"></a><div class="product-card-body"><h3><a href="${url("produk.html?id=" + p.id)}">${e(p.name)}</a></h3><p>${e(p.type || category(d, p.categoryId))} · ${e(p.city || store?.city)}</p><strong class="product-price">${money(p.price)}</strong><a class="btn btn-outline-primary btn-sm w-100" href="${url("produk.html?id=" + p.id)}">Lihat detail</a></div></article>`;
+    const storeName = showStore && store ? `<p class="catalog-card-store">${e(store.name)}</p>` : "";
+    return `<article class="product-card"><a class="product-picture ${crop}" href="${url("produk.html?id=" + p.id)}" aria-label="Lihat ${e(p.name)}"><img src="${media(source)}" alt="${e(p.name)}" loading="lazy"></a><div class="product-card-body">${storeName}<h3><a href="${url("produk.html?id=" + p.id)}">${e(p.name)}</a></h3><p>${e(p.type || category(d, p.categoryId))} · ${e(p.city || store?.city)}</p><strong class="product-price">${money(p.price)}</strong><a class="btn btn-outline-primary btn-sm w-100" href="${url("produk.html?id=" + p.id)}">Lihat detail</a></div></article>`;
   }
   function statsCard(label, value, description, ic = "products", kind = "") {
     return `<div class="stat-card"><div><span>${e(label)}</span>${icon(ic)}</div><strong>${e(value)}</strong><small class="${kind}">${e(description)}</small></div>`;

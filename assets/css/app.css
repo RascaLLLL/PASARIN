@@ -366,85 +366,6 @@ small {
   padding: 32px 80px;
   min-height: 65vh;
 }
-.catalog-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 28px;
-}
-.catalog-hero {
-  background: var(--blue-light);
-  border-radius: 24px;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  min-height: 338px;
-  overflow: hidden;
-}
-.hero-copy {
-  padding: 36px;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  justify-content: center;
-}
-.hero-copy > * {
-  margin: 0;
-}
-.hero-eyebrow {
-  color: var(--blue);
-  font-size: 12px;
-  font-weight: 700;
-}
-.hero-copy h1 {
-  font-size: 36px;
-  max-width: 570px;
-}
-.hero-copy p {
-  font-size: 16px;
-  color: var(--muted);
-  max-width: 510px;
-}
-.hero-copy .btn {
-  align-self: flex-start;
-  min-height: 48px;
-  min-width: 190px;
-  font-size: 16px;
-}
-.hero-picture {
-  position: relative;
-  min-height: 338px;
-}
-.hero-picture img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  position: absolute;
-  inset: 0;
-}
-.shopping-notes {
-  display: flex;
-  gap: 60px;
-  align-items: center;
-  flex-wrap: wrap;
-}
-.shopping-notes span {
-  display: inline-flex;
-  gap: 10px;
-  align-items: center;
-  color: #494a50;
-}
-.catalog-intro h2 {
-  font-size: 36px;
-  margin-bottom: 12px;
-}
-.catalog-intro p {
-  color: var(--muted);
-  margin: 0;
-}
-.category-pills {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-}
 .category-pill {
   padding: 7px 12px;
   min-height: 32px;
@@ -462,12 +383,6 @@ small {
 .category-pill.active {
   background: var(--blue);
   color: white;
-}
-.catalog-results-line {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  color: var(--muted);
 }
 .product-grid {
   display: grid;
@@ -2037,9 +1952,6 @@ body[data-page^="admin-"] .status-badge {
   font-size: 14px;
   line-height: 1.6;
 }
-.catalog-intro h1 {
-  font-size: 32px;
-}
 @media (min-width: 1600px) {
   .public-header,
   .public-footer {
@@ -2070,15 +1982,6 @@ body[data-page^="admin-"] .status-badge {
   }
   .public-header-main {
     gap: 24px;
-  }
-  .catalog-hero {
-    grid-template-columns: 1fr 1fr;
-  }
-  .hero-copy {
-    padding: 28px;
-  }
-  .hero-copy h1 {
-    font-size: 32px;
   }
   .auth-shell {
     grid-template-columns: 38% minmax(0, 1fr);
@@ -2217,13 +2120,6 @@ body[data-page^="admin-"] .status-badge {
   .product-picture {
     height: 170px;
   }
-  .hero-copy h1,
-  .catalog-intro h2 {
-    font-size: 30px;
-  }
-  .hero-copy .btn {
-    min-width: 0;
-  }
   .store-profile-description {
     gap: 28px;
   }
@@ -2305,59 +2201,6 @@ body[data-page^="admin-"] .status-badge {
   .public-main {
     padding: 24px 20px;
   }
-  .catalog-stack {
-    gap: 24px;
-  }
-  .catalog-hero {
-    grid-template-columns: minmax(0, 1fr) 110px;
-    min-height: 140px;
-    border-radius: 16px;
-  }
-  .hero-copy {
-    padding: 20px;
-    gap: 10px;
-  }
-  .hero-eyebrow {
-    display: none;
-  }
-  .hero-copy h1 {
-    font-size: 28px;
-    line-height: 1.12;
-  }
-  .hero-copy p {
-    font-size: 12px;
-    line-height: 1.5;
-  }
-  .hero-copy .btn {
-    display: none;
-  }
-  .hero-picture {
-    min-height: 140px;
-  }
-  .hero-copy .desktop-copy {
-    display: none;
-  }
-  .mobile-copy {
-    display: inline;
-  }
-  .shopping-notes {
-    gap: 12px;
-    flex-direction: column;
-    align-items: flex-start;
-    font-size: 12px;
-  }
-  .shopping-notes .app-icon {
-    width: 16px;
-    height: 16px;
-    flex-basis: 16px;
-  }
-  .catalog-intro h2 {
-    font-size: 28px;
-    margin-bottom: 10px;
-  }
-  .catalog-intro p {
-    font-size: 14px;
-  }
   .category-pill {
     font-size: 11px;
     padding: 7px 9px;
@@ -2414,9 +2257,6 @@ body[data-page^="admin-"] .status-badge {
   }
   .footer-brand {
     font-size: 20px;
-  }
-  .catalog-results-line {
-    font-size: 12px;
   }
   .breadcrumbs {
     font-size: 12px;
@@ -2789,11 +2629,6 @@ body[data-page^="admin-"] .status-badge {
     min-width: 600px;
   }
 }
-@media (min-width: 768px) {
-  .mobile-copy {
-    display: none;
-  }
-}
 @media (prefers-reduced-motion: reduce) {
   *,
   *:before,
@@ -2834,11 +2669,6 @@ body[data-page^="admin-"] .status-badge {
 }
 .product-price {
   line-height: 1.2;
-}
-@media (min-width: 1251px) {
-  .catalog-hero {
-    grid-template-columns: 625px minmax(0, 1fr);
-  }
 }
 @media (min-width: 768px) {
   .auth-form-wrap {

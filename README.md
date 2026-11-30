@@ -30,6 +30,7 @@ Pilih **Panduan demo** pada footer untuk melihat akun contoh atau mereset data. 
 ## Perilaku yang sudah tersedia
 
 - Katalog, pencarian nama produk/toko, filter kategori, hasil kosong, detail produk, galeri, profil toko, dan tautan WhatsApp dengan pesan produk.
+- Beranda dengan pintasan kategori, panduan belanja, karusel produk, dan karusel ulasan dari produk atau toko yang sedang tayang. Kedua karusel mendukung geser horizontal dengan trackpad, swipe layar sentuh, drag mouse, dan tombol panah. Fokus pada karusel juga bisa memakai tombol panah, Home, dan End.
 - Registrasi akun umum, login/logout, akun pribadi, simulasi Google/Facebook, serta simulasi email dan reset kata sandi dengan tautan sekali pakai.
 - Rating/ulasan dan laporan konten wajib login. Satu ulasan per akun untuk satu produk/toko; dapat diedit. Pemilik tidak dapat mengulas usahanya sendiri.
 - Pengajuan identitas pemilik: KTP wajib, NIB opsional, cukup sekali per akun. Dokumen contoh dapat dipratinjau pada area pemilik dan admin.
@@ -50,26 +51,26 @@ Autentikasi dan pembatasan akses pada versi ini merupakan logika demo di browser
 ## Struktur
 
 ```text
-index.html, produk.html, toko.html, ...  Halaman publik dan akun
-umkm/                                  Halaman pemilik UMKM
-admin/                                 Halaman administrasi
-assets/css/                            Gaya bersama, font, crop acuan Figma
-assets/js/data.js                      Adapter data dan aturan bisnis demo
-assets/js/ui.js                        Komponen tampilan bersama
-assets/js/pages-public.js              Halaman dan tindakan publik/akun
-assets/js/pages-owner.js               Halaman dan tindakan UMKM
-assets/js/pages-admin.js               Halaman dan tindakan admin
-assets/js/app.js                       Routing halaman, event, dialog, chat
-assets/js/motion.js                    Transisi, galeri, prefetch, reduced motion
-assets/images/, assets/icons/          Aset asli dari Figma
-assets/vendor/                         Bootstrap lokal
-tools/                                 Server statis dan pemeriksaan
-tests/                                 Pengujian alur browser
-output/                                Diagram, screenshot, dan hasil QA
-tmp/figma/                             Referensi desain untuk pengembangan
+index.html, produk.html, toko.html, ... Halaman publik dan akun
+umkm/                                   Halaman pemilik UMKM
+admin/                                  Halaman administrasi
+assets/
+  css/                                  Gaya bersama, font, crop gambar, dan transisi
+    pages/catalog.css                  Tata letak beranda dan hasil katalog
+  js/
+    core/                              Render aplikasi, UI bersama, dialog, dan animasi
+    data/                              Penyimpanan demo, aturan bisnis, dan daftar aset Figma
+    pages/                             View katalog, publik/akun, UMKM, dan admin
+    components/carousel.js             Interaksi karusel beranda
+  images/, icons/, fonts/, vendor/      Aset lokal dan Bootstrap
+tests/                                  Tes alur dan UI browser, dengan konfigurasi di support/
+tools/                                  Server statis, pemeriksaan, dan generator halaman
+  legacy/                              Skrip sekali pakai dari implementasi awal
+output/                                 Diagram, riwayat QA, serta hasil tes terbaru di qa-current/
+tmp/figma/                              Referensi desain untuk pengembangan
 ```
 
-Fungsi pada `data.js` menjadi titik penggantian ke API Laravel. Saat migrasi ke Blade, markup halaman dan komponen bisa dipindahkan ke layout/partial tanpa mengganti gaya visual.
+Fungsi pada `assets/js/data/store.js` menjadi titik penggantian ke API Laravel. Saat migrasi ke Blade, markup halaman dan komponen bisa dipindahkan ke layout/partial. URL publik, UMKM, dan admin mengikuti lokasi halaman HTML.
 
 ## Acuan desain dan pemeriksaan
 
@@ -81,20 +82,25 @@ Pemeriksaan:
 
 ```sh
 npm run check
+npm ci
 npm test
 ```
 
-`check` tidak memerlukan dependensi tambahan. Pengujian browser memerlukan Playwright dan Chrome/Chromium; pada lingkungan pengembangan Codex, runtime bawaan dipakai. Untuk lingkungan lain, pasang Playwright sebagai alat pengujian dan tentukan `PASARIN_BROWSER` jika lokasi browser berbeda. Server statis harus berjalan sebelum `npm test`.
+`check` memeriksa sintaks JavaScript serta dependensi HTML, CSS, dan gambar lokal. Tes browser memakai Node.js 20+ dan Playwright. Jika Chrome tersedia di lokasi standar Windows, tes memakainya. Di lingkungan lain, jalankan `npx playwright install chromium` atau set `PASARIN_BROWSER` ke lokasi browser yang ingin dipakai.
 
-`npm test` menjalankan audit fungsi lalu audit tampilan dan animasi. Gunakan `npm run test:functional` atau `npm run test:ui` untuk menjalankannya terpisah. `PASARIN_TEST_URL` dapat diisi bila server memakai alamat/port lain. Setiap audit memakai konteks browser terpisah sehingga tidak mengubah data browser pengguna.
+`npm test` menjalankan audit fungsi, tampilan, dan animasi. Gunakan `npm run test:functional` atau `npm run test:ui` untuk menjalankan salah satu. Secara default perintah ini membuka server pengujian sendiri pada port kosong. Set `PASARIN_TEST_URL` jika ingin menguji server tertentu. Setiap audit memakai konteks browser terpisah.
 
-Audit fungsi mencakup logout melalui klik mouse langsung selama transisi, seluruh 13 halaman admin, menu desktop/mobile, semua peran, riwayat browser, perubahan sesi di tab lain ketika form belum disimpan, serta registrasi, pemulihan sandi, katalog, ulasan, unggahan, toko, produk, verifikasi, moderasi, dan pemblokiran. Laporan dan rincian hasil tersimpan pada `output/functional-qa/QA-REPORT.md` dan `output/functional-qa/results.json`.
+Audit fungsi mencakup logout saat transisi, seluruh 13 halaman admin, menu desktop/mobile, semua peran, riwayat browser, perubahan sesi di tab lain, serta registrasi, pemulihan sandi, katalog, ulasan, unggahan, toko, produk, verifikasi, moderasi, dan pemblokiran. Hasil terakhir tersedia di `output/qa-current/functional/results.json`. Laporan awal tetap tersedia di `output/functional-qa/QA-REPORT.md`.
 
-Audit UI mencakup halaman admin/UMKM/publik, tombol pencarian, proporsi teks, navigasi maju dan kembali, CRUD kategori, ulasan, pergantian toko, galeri, dan reduced motion pada lebar 360, 390, 768, 1024, dan 1440 piksel. Hasilnya tersimpan pada `output/ui-refinement/audit-results.json`; laporan QA implementasi awal tetap ada pada `output/qa-results.json`.
+Audit UI mencakup halaman admin/UMKM/publik, tombol pencarian, navigasi, CRUD kategori, ulasan, pergantian toko, galeri, dan reduced motion pada lebar sampai 1440 piksel. Beranda diperiksa mulai dari 320 piksel, termasuk drag yang dimulai di atas tautan, scroll horizontal, dan navigasi keyboard pada kedua karusel. Hasil dan screenshot tersedia di `output/qa-current/ui/`. Set `PASARIN_QA_DIR` untuk menyimpan hasil tes di folder lain.
 
 ## Transisi dan perapian UI
 
-Navigasi tetap memakai halaman HTML biasa. Cross-Document View Transitions hanya mengambil snapshot judul yang tidak interaktif. Konten lain memakai animasi DOM ringan sekitar 140–240 ms; tombol, form, header, dan sidebar tetap bisa diklik selama transisi. Preferensi reduced motion menonaktifkan animasi. Tombol, kartu, modal, menu, dan pergantian foto galeri menggunakan waktu animasi yang konsisten.
+Navigasi antarhalaman memakai halaman HTML biasa. Cross-Document View Transitions mengambil snapshot judul yang tidak interaktif. Konten lain memakai animasi DOM ringan sekitar 140–240 ms. Tombol, form, header, dan sidebar tetap bisa diklik selama transisi. Preferensi reduced motion menonaktifkan animasi.
+
+Filter kategori memperbarui hasil dan URL dalam halaman yang sama. Tombol Back dan Forward memulihkan filter sebelumnya. Garis biru menu utama mengikuti tautan bagian yang dipilih dan posisi scroll di beranda.
+
+Beranda memakai animasi masuk bertahap pada hero dan memunculkan bagian bawah saat mendekati viewport. Karusel memakai scroll horizontal native dan berhenti di posisi kartu setelah drag mouse. Preferensi *reduced motion* membuat pergeseran melalui tombol atau keyboard berlangsung langsung.
 
 Komponen pencarian memakai input fleksibel dan tombol dengan lebar sendiri agar teks "Cari" tidak pecah. Tipografi tabel, badge, dan judul admin diselaraskan. Server lokal memakai ETag/304 untuk file yang tidak berubah serta cache gambar/font/vendor agar navigasi berulang tidak mengunduh semua aset lagi. Setelah memperbarui versi ini, refresh browser dengan Ctrl+F5.
 

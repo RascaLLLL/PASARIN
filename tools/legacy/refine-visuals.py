@@ -1,7 +1,7 @@
 from pathlib import Path
 import json,re
-root=Path(__file__).resolve().parents[1]
-ui=root/'assets/js/ui.js'
+root=Path(__file__).resolve().parents[2]
+ui=root/'assets/js/core/ui.js'
 text=ui.read_text(encoding='utf-8')
 if "eye:['login_desktop'" not in text:
     text=text.replace("const icons={search:","const icons={eye:['login_desktop','imgIcon'],search:")
@@ -27,7 +27,7 @@ text=text[:start]+'''  function productCard(p,d,context='catalog'){
     return `<article class="product-card"><a class="product-picture ${crop}" href="${url('produk.html?id='+p.id)}" aria-label="Lihat ${e(p.name)}"><img src="${media(source)}" alt="${e(p.name)}" loading="lazy"></a><div class="product-card-body"><h3><a href="${url('produk.html?id='+p.id)}">${e(p.name)}</a></h3><p>${e(p.type||category(d,p.categoryId))} · ${e(p.city||store?.city)}</p><strong class="product-price">${money(p.price)}</strong><a class="btn btn-outline-primary btn-sm w-100" href="${url('produk.html?id='+p.id)}">Lihat detail</a></div></article>`;
   }'''+text[end:]
 ui.write_text(text,encoding='utf-8')
-public=root/'assets/js/pages-public.js'
+public=root/'assets/js/pages/public.js'
 text=public.read_text(encoding='utf-8')
 start=text.index('  Views.store =')
 end=text.index('  function authShell',start)

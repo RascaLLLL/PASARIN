@@ -76,6 +76,6 @@ const server = http.createServer((req, res) => {
   });
 });
 server.listen(port, "127.0.0.1", () =>
-  console.log(`PASARIN Local: http://127.0.0.1:${port}`),
+  console.log(`PASARIN Local: http://127.0.0.1:${server.address().port}`),
 );
 process.on("SIGINT", () => server.close(() => process.exit(0)));

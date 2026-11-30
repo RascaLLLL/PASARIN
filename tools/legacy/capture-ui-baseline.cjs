@@ -11,7 +11,7 @@ const path = require('node:path');
     await page.goto('http://127.0.0.1:4174/admin/kategori.html');
     await page.waitForSelector('#admin-search');
     await page.evaluate(()=>document.fonts.ready);
-    const dir=path.resolve(__dirname,'../output/ui-refinement');fs.mkdirSync(dir,{recursive:true});
+    const dir=path.resolve(__dirname,'../../output/ui-refinement');fs.mkdirSync(dir,{recursive:true});
     await page.screenshot({path:path.join(dir,'admin-categories-before.png'),fullPage:true});
     console.log(JSON.stringify(await page.locator('.search-form button').evaluate(el=>{
       const range=document.createRange();range.selectNodeContents(el);

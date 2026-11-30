@@ -35,10 +35,12 @@ pages={
  'admin/produk-edit.html':('admin-product-edit','Edit Produk Admin'),
  'admin/pemilik.html':('admin-owners','Akun Pemilik')
 }
-scripts=['vendor/bootstrap.bundle.min.js','js/figma-assets.js','js/data.js','js/ui.js','js/pages-public.js','js/pages-owner.js','js/pages-admin.js','js/app.js']
+scripts=['vendor/bootstrap.bundle.min.js','js/data/figma-assets.js','js/data/store.js','js/core/ui.js','js/pages/public.js','js/pages/owner.js','js/pages/admin.js','js/core/app.js']
 for name,(page,title) in pages.items():
     base='../' if '/' in name else ''
-    script_tags='\n'.join(f'  <script src="{base}assets/{s}" defer'+(' blocking="render"' if s=='js/app.js' else '')+'></script>' for s in scripts)
+    page_scripts = scripts if page != 'catalog' else [*scripts[:-1], 'js/pages/catalog.js', 'js/components/carousel.js', scripts[-1]]
+    catalog_css = '\n  <link rel="stylesheet" href="assets/css/pages/catalog.css">' if page == 'catalog' else ''
+    script_tags='\n'.join(f'  <script src="{base}assets/{s}" defer'+(' blocking="render"' if s=='js/core/app.js' else '')+'></script>' for s in page_scripts)
     text=f'''<!doctype html>
 <html lang="id">
 <head>
@@ -51,8 +53,8 @@ for name,(page,title) in pages.items():
   <link rel="stylesheet" href="{base}assets/css/fonts.css">
   <link rel="stylesheet" href="{base}assets/css/app.css">
   <link rel="stylesheet" href="{base}assets/css/figma-crops.css">
-  <link rel="stylesheet" href="{base}assets/css/motion.css">
-  <script src="{base}assets/js/motion.js"></script>
+  <link rel="stylesheet" href="{base}assets/css/motion.css">{catalog_css}
+  <script src="{base}assets/js/core/motion.js"></script>
 {script_tags}
 </head>
 <body data-page="{page}" data-base="{base}" class="loading">
