@@ -648,12 +648,14 @@
         "Email sudah dipakai akun lain.",
       );
       let passwordHash;
-      if (values.password) {
-        assert(values.password.length >= 8, "Kata sandi minimal 8 karakter.");
+      if (email !== u.email.toLowerCase() || values.password) {
         assert(
           u.passwordHash === (await digest(values.currentPassword)),
           "Kata sandi saat ini tidak sesuai.",
         );
+      }
+      if (values.password) {
+        assert(values.password.length >= 8, "Kata sandi minimal 8 karakter.");
         passwordHash = await digest(values.password);
       }
       change((d) => {

@@ -61,6 +61,16 @@ class PasarinTest extends TestCase
             ->assertOk()->assertJsonPath('state.currentId', $user->public_id);
     }
 
+    public function test_changing_email_requires_the_current_password(): void
+    {
+        $this->postJson('/pasarin/register', ['name' => 'Sari', 'username' => 'cek.email', 'email' => 'cek.email@example.test', 'password' => 'Rahasia123'])->assertOk();
+        $change = ['name' => 'Sari', 'email' => 'baru@example.test'];
+        $this->putJson('/pasarin/account', $change)->assertUnprocessable();
+        $this->putJson('/pasarin/account', $change + ['currentPassword' => 'salah-sekali'])->assertUnprocessable();
+        $this->putJson('/pasarin/account', $change + ['currentPassword' => 'Rahasia123'])->assertOk();
+        $this->assertDatabaseHas('users', ['email' => 'baru@example.test']);
+    }
+
     public function test_owner_identity_and_media_are_private(): void
     {
         $buyer = $this->user('u-buyer');

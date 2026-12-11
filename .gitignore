@@ -1,3 +1,4 @@
 node_modules/
 output/qa-current/
 .pasarin-runtime/
+output/deploy/

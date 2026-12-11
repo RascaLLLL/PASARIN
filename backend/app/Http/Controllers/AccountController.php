@@ -71,10 +71,12 @@ class AccountController extends PasarinController
             'currentPassword' => 'nullable|string|max:256',
         ]);
         $updates = ['name' => $data['name'], 'email' => $data['email']];
-        if (! empty($data['password'])) {
+        if ($data['email'] !== Str::lower($user->email) || ! empty($data['password'])) {
             if (! Hash::check($data['currentPassword'] ?? '', $user->password)) {
                 throw ValidationException::withMessages(['currentPassword' => 'Kata sandi saat ini tidak sesuai.']);
             }
+        }
+        if (! empty($data['password'])) {
             $updates['password'] = $data['password'];
         }
         $user->update($updates);
